@@ -1,0 +1,24 @@
+{
+  "astron": 1,
+  "autor": "Astromind",
+  "name": "Saturnring",
+  "form": "galaxie",
+  "farben": [
+    "#fff6df",
+    "#e8b873",
+    "#6b4a2a"
+  ],
+  "hintergrund": "#030204",
+  "gestalt": {
+    "arme": 1,
+    "windung": 0,
+    "kern": 0.16,
+    "streuung": 2.5,
+    "dicke": 0.15,
+    "neigung": 0.35,
+    "ringe": 6,
+    "teilchen": 1.6,
+    "nebel": 0.4,
+    "sterne": 1.2
+  }
+}

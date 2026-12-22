@@ -1,0 +1,21 @@
+{
+  "astron": 1,
+  "autor": "Astromind",
+  "name": "Magnetar",
+  "form": "loch",
+  "farben": [
+    "#ffffff",
+    "#b48cff",
+    "#2b1c8f"
+  ],
+  "hintergrund": "#020108",
+  "gestalt": {
+    "dicke": 0.4,
+    "neigung": -0.3,
+    "ringe": 4,
+    "teilchen": 1.7,
+    "tempo": 2.2,
+    "nebel": 0.8,
+    "sterne": 1.6
+  }
+}

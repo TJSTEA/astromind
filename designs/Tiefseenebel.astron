@@ -1,0 +1,26 @@
+{
+  "astron": 1,
+  "autor": "Astromind",
+  "name": "Tiefseenebel",
+  "form": "galaxie",
+  "farben": [
+    "#eaffff",
+    "#20c8d8",
+    "#123a8c"
+  ],
+  "hintergrund": "#000308",
+  "gestalt": {
+    "arme": 2,
+    "windung": 6.5,
+    "kern": 0.3,
+    "streuung": 1.8,
+    "dicke": 3.2,
+    "neigung": 0.7,
+    "klumpen": 0.25,
+    "teilchen": 1.5,
+    "tempo": 0.6,
+    "nebel": 2.4,
+    "sterne": 0.6,
+    "leuchten": 2.6
+  }
+}

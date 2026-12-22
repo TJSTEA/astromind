@@ -1,0 +1,24 @@
+{
+  "astron": 1,
+  "autor": "Astromind",
+  "name": "Feuerrad",
+  "form": "galaxie",
+  "farben": [
+    "#fffbe8",
+    "#ff7a1a",
+    "#b3123c"
+  ],
+  "hintergrund": "#060102",
+  "gestalt": {
+    "arme": 6,
+    "windung": 1.6,
+    "kern": 0.1,
+    "streuung": 0.45,
+    "dicke": 0.6,
+    "neigung": 0.9,
+    "teilchen": 1.8,
+    "tempo": 1.6,
+    "nebel": 1.4,
+    "leuchten": 2.4
+  }
+}
