@@ -1,0 +1,41 @@
+{
+  "astron": 1,
+  "name": "Gehirn",
+  "autor": "Astromind",
+  "form": "frei",
+  "farben": ["#f4ecff", "#a78bfa", "#3b5bdb"],
+  "hintergrund": "#020208",
+  "gestalt": { "neigung": 0.18, "nebel": 0.5, "leuchten": 1.1 },
+  "aufbau": { "dauer": 22, "mit": "zeit" },
+  "bewegung": { "drehung": 0.12, "atmen": 0.012, "impulse": 1.6, "impulstempo": 0.9, "funkeln": 0.35 },
+  "bauteile": [
+    {
+      "art": "zweige", "zahl": 420, "laenge": 26, "schritt": 0.032, "kurve": 0.55, "dichte": 3, "dicke": 0.004,
+      "start": [[0.1, -0.35, -0.1], [-0.1, -0.35, -0.1], [0.12, -0.3, 0.1], [-0.12, -0.3, 0.1]], "richtung": [0, 0.35, 0],
+      "raum": "wenn(abs(x) - 0.025, 1 - ((abs(x)-0.33)/0.36)^2 - ((y-0.12)/0.56)^2 - (z/0.86)^2, 0-1)",
+      "ton": 0.05, "bis": 0.85, "groesse": 1.1, "hell": 1.2
+    },
+    {
+      "art": "formel", "anzahl": 15000, "groesse": 0.85, "hell": 0.75, "ab": 0.45,
+      "werte": {
+        "seite": "wenn(w - 0.5, 1, 0-1)",
+        "h": "1 - 2*u",
+        "k": "sqrt(1 - h*h)",
+        "a": "2*pi*v",
+        "furche": "abs(sin(9*h + 4*rausch(k*cos(a)*2.2 + seite*7, h*2.2, k*sin(a)*2.2)*2 + 5*k*sin(a)))",
+        "r": "0.93 + 0.09*pow(furche, 0.6)"
+      },
+      "x": "seite*max(0.03, 0.33 + 0.37*r*k*cos(a))",
+      "y": "0.12 + 0.57*r*h - 0.1*smooth(0.2, 1, abs(sin(a)*k))*smooth(0, 1, 0-h)",
+      "z": "0.88*r*k*sin(a)",
+      "ton": "1 - 0.75*furche",
+      "zeit": "0.5 - 0.5*h + 0.15*rausch(5*h, 4*a)"
+    },
+    {
+      "art": "formel", "anzahl": 3200, "groesse": 0.8, "hell": 0.8, "ab": 0.35, "bis": 0.75,
+      "werte": { "h": "1 - 2*u", "k": "sqrt(1 - h*h)", "a": "2*pi*v", "r": "1 + 0.05*sin(38*h)" },
+      "x": "0.4*r*k*cos(a)", "y": "0.2*r*h - 0.46", "z": "0.26*r*k*sin(a) - 0.52", "ton": "0.45 + 0.3*sin(38*h)", "zeit": "v"
+    },
+    { "art": "linie", "punkte": [[0, -1.15, -0.3], [0, -0.85, -0.26], [0, -0.55, -0.16], [0, -0.3, -0.05]], "anzahl": 1600, "dicke": 0.055, "ton": 0.35, "bis": 0.2, "groesse": 0.9 }
+  ]
+}

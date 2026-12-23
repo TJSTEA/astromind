@@ -37,34 +37,34 @@ document.addEventListener('keydown', e => {
   }
 });
 
-const links = [...menu.querySelectorAll('a'), document.querySelector('header .primary')];
-const sections = links.map(a => document.querySelector(a.hash));
-function markSection() {
-  const current = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight*.38);
-  const end = scrollY + innerHeight >= document.documentElement.scrollHeight-2;
-  links.forEach((link,i) => {
-    if (i === (end ? links.length-1 : current)) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  });
+// Aktiven Abschnitt markieren – ohne beim Scrollen zu messen
+const marks = [...document.querySelectorAll('header a[href^="#"]:not(.brand), .toc a')].map(a => [a, document.querySelector(a.hash)]).filter(([, s]) => s);
+if (marks.length) {
+  const seen = new Set();
+  const mark = () => {
+    const current = marks.findLast(([, s]) => seen.has(s))?.[0];
+    if (!current) return; // zwischen zwei Abschnitten: Markierung stehen lassen
+    for (const [a] of marks) if (a === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  };
+  const eye = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); mark(); }, { rootMargin: '-37% 0px -62%' });
+  for (const m of marks) { if (m[1].matches('h2')) m[1] = m[1].parentElement; eye.observe(m[1]); }
 }
-window.addEventListener('scroll',markSection,{passive:true});
-window.addEventListener('resize',markSection);
-markSection();
 
 const tour = document.querySelector('dialog');
-document.querySelector('#tour').addEventListener('click', () => tour.showModal());
-tour.addEventListener('click', e => {
+document.querySelector('#tour')?.addEventListener('click', () => tour.showModal());
+tour?.addEventListener('click', e => {
   if (e.target.closest('a,button')) tour.close();
   if (e.target === tour) {
     const box = tour.getBoundingClientRect();
     if (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom) tour.close();
   }
 });
-for (const glass of document.querySelectorAll('.glass')) {
-  glass.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    const box = glass.getBoundingClientRect();
-    glass.style.setProperty('--x',e.clientX-box.left+'px');
-    glass.style.setProperty('--y',e.clientY-box.top+'px');
-  });
-}
+// Lichtpunkt unter der Maus: höchstens einmal pro Bild und nur auf der Fläche, über der die Maus steht
+let glow = null;
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const glass = e.target.closest?.('.glass');
+  if (!glass) return;
+  if (!glow) requestAnimationFrame(() => { const [g, x, y] = glow, box = g.getBoundingClientRect(); glow = null; g.style.setProperty('--x', `${x - box.left}px`); g.style.setProperty('--y', `${y - box.top}px`); });
+  glow = [glass, e.clientX, e.clientY];
+}, { passive: true });

@@ -43,7 +43,8 @@
     <nav id="links" aria-label="Hauptmenü">
       <a href="#start" aria-current="location">Übersicht</a>
       <a href="#features">Features</a>
-      <a href="#designs">Designs</a>
+      <a href="designs.html">Designs</a>
+      <a href="docs.html">Dokumentation</a>
       <a href="#sicherheit">Sicherheit</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -160,7 +161,7 @@
     <section class="wrap" id="designs">
       <div class="kicker">Designs</div>
       <h2>Dein Himmel, deine Form.</h2>
-      <p class="lead">Schwarzes Loch und Galaxie sind eingebaut. Weitere Formen lädst du als <code>.astron</code>-Datei und ziehst sie auf die Karte.</p>
+      <p class="lead">Schwarzes Loch und Galaxie sind eingebaut. Weitere Designs lädst du als <code>.astron</code>-Datei und ziehst sie auf die Karte.</p>
       <figure class="glass wide"><img src="assets/karte.webp" width="1600" height="1029" alt="Karte eines Projekts als schwarzes Loch mit Bereichen, Suche und Zeitstrahl" loading="lazy"></figure>
       <div class="gallery">
         <a class="glass" href="designs/Saturnring.astron" download><img src="assets/saturnring.webp" alt="" loading="lazy"><span><strong>Saturnring</strong><svg aria-label="laden"><use href="#load"/></svg></span></a>
@@ -168,18 +169,7 @@
         <a class="glass" href="designs/Feuerrad.astron" download><img src="assets/feuerrad.webp" alt="" loading="lazy"><span><strong>Feuerrad</strong><svg aria-label="laden"><use href="#load"/></svg></span></a>
         <a class="glass" href="designs/Magnetar.astron" download><img src="assets/magnetar.webp" alt="" loading="lazy"><span><strong>Magnetar</strong><svg aria-label="laden"><use href="#load"/></svg></span></a>
       </div>
-      <details class="own">
-        <summary>Eigenes Design bauen</summary>
-        <p>Klicke auf der Karte auf „Exportieren“ und ändere die Werte in einem Texteditor. Eine <code>.astron</code>-Datei enthält nur Zahlen und Farben, nie Programmcode.</p>
-        <pre><code>{
-  "astron": 1,
-  "name": "Mein Design",
-  "form": "galaxie",
-  "farben": ["#ffffff", "#ff7a1a", "#b3123c"],
-  "hintergrund": "#060102",
-  "gestalt": { "arme": 6, "windung": 1.6, "ringe": 0, "tempo": 1.6, "leuchten": 2 }
-}</code></pre>
-      </details>
+      <div class="more"><a class="button primary" href="designs.html">Alle Designs ansehen</a><a class="button glass" href="docs.html#astron">Eigenes Design bauen</a></div>
     </section>
 
     <section class="wrap" id="sicherheit">
@@ -189,6 +179,7 @@
         <div><dt>Alles bleibt auf deinem Mac</dt><dd>Astromind hat keinen eigenen Server und sammelt keine Daten. Aufträge gehen direkt an den Anbieter, den du verbunden hast.</dd></div>
         <div><dt>Stand vor jedem Team-Lauf</dt><dd>Bevor das Team loslegt, sichert Astromind den Projektordner. Die letzten acht Stände findest du mit <code>/sicherungen</code>.</dd></div>
         <div><dt>Begrenzte Rechte</dt><dd>Claude und Codex arbeiten standardmäßig nur im Projektordner. Gemini lässt sich nicht zuverlässig einschränken, das steht auch so in der App.</dd></div>
+        <div><dt>Mac steuern nur auf Wunsch</dt><dd>KIs bedienen andere Apps erst, wenn du es einschaltest und macOS es erlaubt. Terminal, Finder und Passwort-Apps bleiben gesperrt.</dd></div>
         <div><dt>Schlüssel im Schlüsselbund</dt><dd>API-Schlüssel werden über den macOS-Schlüsselbund verschlüsselt und nie synchronisiert.</dd></div>
         <div><dt>Unterschriebene Updates</dt><dd>Jede neue Version wird vor dem Einspielen auf Unterschrift und Prüfsumme kontrolliert. Installiert wird erst, wenn du zustimmst.</dd></div>
       </dl>
@@ -215,7 +206,7 @@
       </details>
       <details>
         <summary>Was kostet Astromind?</summary>
-        <p>Astromind selbst ist kostenlos. Du nutzt deine bestehenden Abos bei den KI-Anbietern oder eigene API-Schlüssel, zum Beispiel von OpenAI, Groq, Mistral, DeepSeek oder einem Modell auf deinem Mac.</p>
+        <p>Astromind selbst ist kostenlos. Du nutzt deine bestehenden Abos bei den KI-Anbietern oder eigene API-Schlüssel, zum Beispiel von OpenAI, Groq, Mistral, DeepSeek oder einem Modell auf deinem Mac. <a class="in" href="docs.html#api">So richtest du sie ein</a>.</p>
       </details>
       <details>
         <summary>Wie bekomme ich Updates?</summary>
@@ -253,7 +244,7 @@
     </section>
   </main>
 
-  <footer class="wrap"><a class="brand" href="#start"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Fußzeile"><a href="https://github.com/TJSTEA/astromind/releases">Alle Versionen</a><a href="#start">Nach oben</a></nav></footer>
+  <footer class="wrap"><a class="brand" href="#start"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Fußzeile"><a href="docs.html">Dokumentation</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">Alle Versionen</a><a href="#start">Nach oben</a></nav></footer>
 
   <dialog aria-labelledby="example" class="glass">
     <button class="dismiss" aria-label="Schließen"><svg aria-hidden="true"><use href="#close"/></svg></button>

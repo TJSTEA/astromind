@@ -2,7 +2,7 @@
 
 Claude, Codex und Gemini arbeiten gemeinsam in deinem Projektordner. Astromind plant die Schritte, verteilt die Aufgaben und merkt sich, was im Projekt passiert ist.
 
-**[Website](https://tjstea.github.io/astromind/)** · **[Neueste Version laden](https://github.com/TJSTEA/astromind/releases/latest)**
+**[Website](https://tjstea.github.io/astromind/)** · **[Dokumentation](https://tjstea.github.io/astromind/docs.html)** · **[Neueste Version laden](https://github.com/TJSTEA/astromind/releases/latest)**
 
 Du brauchst einen Mac mit macOS 13 oder neuer und ein Konto bei mindestens einem der drei Anbieter.
 
@@ -16,4 +16,4 @@ Updates zeigt Astromind danach selbst an.
 
 ## Eigene Kartendesigns
 
-Im Ordner [`designs`](designs) liegen `.astron`-Dateien. Zieh eine davon auf die Karte in Astromind.
+Im Ordner [`designs`](designs) liegen `.astron`-Dateien. Zieh eine davon auf die Karte in Astromind. Wie du eigene Formen baust, steht in der [Dokumentation](https://tjstea.github.io/astromind/docs.html#astron).

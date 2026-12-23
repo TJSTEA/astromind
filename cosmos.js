@@ -85,6 +85,18 @@
     draw();
   }
 
+  // Leuchtender Stern einmal vorgezeichnet: Schatten bei jedem Bild neu zu rechnen war der teuerste Teil
+  let glowTheme = null;
+  const glow = document.createElement('canvas'); glow.width = glow.height = 32;
+  function starGlow() {
+    if (glowTheme === theme) return glow;
+    glowTheme = theme;
+    const g = glow.getContext('2d'), [r, gr, b] = rgb(themes[theme][1]), fade = g.createRadialGradient(16,16,0,16,16,15);
+    g.clearRect(0,0,32,32);
+    fade.addColorStop(0,'#eef5ff'); fade.addColorStop(.18,'#eef5ff'); fade.addColorStop(.3,`rgba(${r},${gr},${b},.42)`); fade.addColorStop(1,`rgba(${r},${gr},${b},0)`);
+    g.fillStyle = fade; g.fillRect(0,0,32,32);
+    return glow;
+  }
   function draw() {
     const angle = -.28 + dy*.046;
     const scale = 1 + .065 * Math.min(scrollY/height, 1) * Number(playing);
@@ -96,15 +108,13 @@
     ctx.drawImage(background,0,0,width,height);
     ctx.save();
     ctx.fillStyle = '#eef5ff';
-    ctx.shadowColor = themes[theme][1];
-    ctx.shadowBlur = 6;
+    const spark = starGlow();
     for (let i=4300; i<4300+Math.min(300,width*.19); i++) {
       const s = stars[i];
       const px = s.x*width + dx*5, py = s.y*height + dy*3;
       ctx.globalAlpha = .62+.34*Math.sin(time*(.5+s.size)+s.phase);
-      ctx.beginPath();
-      ctx.arc(px,py,.48+s.size,0,tau);
-      ctx.fill();
+      const d = 6 + s.size*7;
+      ctx.drawImage(spark,px-d/2,py-d/2,d,d);
       if (s.size>.91) {
         ctx.globalAlpha *= .48;
         ctx.fillRect(px-5,py-.32,10,.64);
@@ -141,8 +151,12 @@
     ctx.restore();
   }
 
+  let scrolled = 0;
+  addEventListener('scroll', () => { scrolled = performance.now(); }, { passive:true });
   function tick(now) {
-    if (now-last >= 1000/30-1) {
+    // Beim Scrollen hält der Himmel kurz still, damit die Seite alle Leistung bekommt
+    if (now-scrolled < 140) last = now;
+    else if (now-last >= 1000/30-1) {
       time += Math.min(.08,(now-last)/1000);
       last = now;
       dx += (pointerX-dx)*.055;
@@ -163,7 +177,7 @@
       theme = button.dataset.theme;
       for (const item of swatches) item.setAttribute('aria-pressed',String(item===button));
       root.style.setProperty('--light',theme === 'eis' ? '148,174,255' : rgb(themes[theme][1]).join(','));
-      object.style.filter = theme === 'eis' ? 'none' : 'url(#'+theme+')';
+      for (const img of object.children) img.style.filter = theme === 'eis' ? 'none' : 'url(#'+theme+')';
       draw();
     });
   }
