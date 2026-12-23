@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030408">
-  <meta name="description" content="Anleitung zu Astromind: Team, Konten, API-Anbieter, Plugins, MCP-Server, Mac steuern, Einstellungen und eigene .astron-Designs.">
-  <title>Dokumentation – Astromind</title>
+  <meta name="description" content="Guide to Astromind: team, accounts, API providers, plugins, MCP servers, Mac control, settings and your own .astron designs.">
+  <title>Docs – Astromind</title>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="style.css?v=25bd2bb5a6">
-  <script defer src="astron.js?v=0052df5f40"></script>
-  <script defer src="astron-form.js?v=bcfba37eea"></script>
+  <link rel="stylesheet" href="style.css?v=9e83f8cda7">
+  <script defer src="astron.js?v=ce475005e7"></script>
+  <script defer src="astron-form.js?v=118efc1512"></script>
   <script defer src="preview.js?v=a1b22745b6"></script>
-  <script defer src="docs.js?v=de4db609c4"></script>
-  <script defer src="app.js?v=9b958083f3"></script>
+  <script defer src="docs.js?v=58d4ca163d"></script>
+  <script defer src="app.js?v=45ffdd1ad1"></script>
 </head>
 <body class="sub">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,288 +32,289 @@
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a19.7 19.7 0 0 0-4.9 1.5C.5 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.300.7-2 1l1.300 2.100a19.800 19.800 0 0 0 6-3c.500-5.200-.800-9.700-3.600-13.700ZM8 15.300c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Zm8 0c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
 
-  <a class="skip" href="#main">Zum Inhalt</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="glass">
     <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a>
-    <nav id="links" aria-label="Hauptmenü">
-      <a href="index.html">Übersicht</a>
+    <nav id="links" aria-label="Main menu">
+      <a href="index.html">Overview</a>
       <a href="index.html#features">Features</a>
       <a href="designs.html">Designs</a>
-      <a href="docs.html" aria-current="page">Dokumentation</a>
-      <a href="index.html#sicherheit">Sicherheit</a>
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="index.html#sicherheit">Security</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
     <a class="button primary" href="index.html#download"><svg aria-hidden="true"><use href="#load"/></svg>Download</a>
-    <button class="toggle" aria-label="Menü öffnen" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    <button class="toggle" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
   </header>
 
   <div class="wrap doc">
-    <aside><nav class="toc" aria-label="Inhalt der Dokumentation">
-      <strong>Loslegen</strong>
-      <a href="#einstieg">Erste Schritte</a>
-      <a href="#team">Team-Chat</a>
-      <a href="#befehle">Befehle mit /</a>
-      <a href="#konten">Konten und Limits</a>
-      <strong>Erweitern</strong>
-      <a href="#api">Weitere KIs per API</a>
-      <a href="#plugins">Plugins und Skills</a>
-      <a href="#mcp">MCP-Server</a>
-      <a href="#mac">Mac steuern</a>
-      <strong>Arbeiten</strong>
-      <a href="#galaxie">Galaxie und Karte</a>
-      <a href="#einstellungen">Einstellungen</a>
-      <strong>Gestalten</strong>
-      <a href="#astron">Das .astron-Format</a>
-      <a href="#frei">Freie Formen</a>
-      <strong>Sicherheit und Hilfe</strong>
-      <a href="#daten">Daten und Sicherheit</a>
-      <a href="#hilfe">Hilfe bei Problemen</a>
+    <aside><nav class="toc" aria-label="Contents of the docs">
+      <strong>Get started</strong>
+      <a href="#einstieg">First steps</a>
+      <a href="#team">Team chat</a>
+      <a href="#befehle">Commands with /</a>
+      <a href="#konten">Accounts and limits</a>
+      <strong>Extend</strong>
+      <a href="#api">More AIs via API</a>
+      <a href="#plugins">Plugins and skills</a>
+      <a href="#mcp">MCP servers</a>
+      <a href="#mac">Mac control</a>
+      <strong>Work</strong>
+      <a href="#galaxie">Galaxy and map</a>
+      <a href="#einstellungen">Settings</a>
+      <strong>Design</strong>
+      <a href="#astron">The .astron format</a>
+      <a href="#frei">Free forms</a>
+      <strong>Security and help</strong>
+      <a href="#daten">Data and security</a>
+      <a href="#hilfe">Troubleshooting</a>
     </nav></aside>
     <main id="main">
 <div class="doc-head">
-<h1>Dokumentation</h1>
-<p class="intro">Von der Installation bis zum eigenen Kartendesign. Astromind läuft auf macOS 13 oder neuer.</p>
+<h1>Docs</h1>
+<p class="intro">From installing the app to building your own map design. Astromind runs on macOS 13 or later.</p>
 </div>
 <section class="steps">
-<h2 id="einstieg">Erste Schritte</h2>
+<h2 id="einstieg">First steps</h2>
 <ol>
-<li><strong>Installieren</strong><p>Lade die DMG-Datei und zieh Astromind in den Programme-Ordner. Beim ersten Start meldet macOS, dass es den Entwickler nicht prüfen kann. Öffne Systemeinstellungen → Datenschutz &amp; Sicherheit und klicke auf „Dennoch öffnen“.</p></li>
-<li><strong>KI verbinden</strong><p>Klicke unten links auf dein Konto, dann auf Einstellungen → Konten. „Verbinden“ installiert das Programm des Anbieters und öffnet die Anmeldung. Ein Anbieter reicht.</p></li>
-<li><strong>Projekt öffnen</strong><p>Wähle einen Ordner. Beim ersten Öffnen trägt Astromind Eckdaten in die Projektbeschreibung ein, und Astro ergänzt wenige Sätze dazu, worum es geht.</p></li>
-<li><strong>Auftrag schreiben</strong><p>„Gemini recherchiert die Fakten, danach baut Claude die Seite.“ Ohne Vorgabe verteilt Astro die Arbeit.</p></li>
+<li><strong>Install</strong><p>Download the DMG file and drag Astromind to the Applications folder. On first launch, macOS says it can't verify the developer. Open System Settings → Privacy &amp; Security and click “Open Anyway”.</p></li>
+<li><strong>Connect an AI</strong><p>Click your account in the bottom left corner, then Settings → Accounts. “Connect” installs the provider's tool and opens the sign-in. One provider is enough.</p></li>
+<li><strong>Open a project</strong><p>Pick a folder. The first time you open it, Astromind fills in the basics of the project description, and Astro adds a few sentences about what it's for.</p></li>
+<li><strong>Write a task</strong><p>“Gemini researches the facts, then Claude builds the page.” If you don't specify, Astro splits up the work.</p></li>
 </ol>
 </section>
 <section>
-<h2 id="team">Team-Chat</h2>
-<p>Im Team-Chat plant <strong>Astro</strong> deinen Auftrag, zerlegt ihn in Schritte und verteilt sie. Schritte ohne Abhängigkeit laufen gleichzeitig.</p>
-<figure><img src="assets/chat.webp" width="1600" height="1029" loading="lazy" alt="Team-Chat mit einem Plan von Astro und den Ergebnissen von Gemini, Codex und Claude"></figure>
+<h2 id="team">Team chat</h2>
+<p>In team chat, <strong>Astro</strong> plans your task, breaks it into steps and hands them out. Steps that don't depend on each other run at the same time.</p>
+<figure><img src="assets/chat.webp" width="1600" height="1029" loading="lazy" alt="Team chat with a plan by Astro and the results from Gemini, Codex and Claude"></figure>
 <dl class="facts">
-<div><dt>Jemanden direkt ansprechen</dt><dd>Schreib <code>@Claude</code>, <code>@Codex</code> oder den Namen eines eigenen Agenten. Die KIs reichen Arbeit auf dieselbe Weise weiter.</dd></div>
-<div><dt>Dateien mitgeben</dt><dd>Tippe <code>@</code> und einen Dateinamen, nutze das Plus oder füge ein Bild aus der Zwischenablage ein.</dd></div>
-<div><dt>Prüfung</dt><dd>Eine zweite KI kann jedes Ergebnis prüfen, bevor es weitergeht. Findet sie Fehler, bessert die erste nach.</dd></div>
-<div><dt>Wenn etwas ausfällt</dt><dd>Bei Verbindungsproblemen versucht Astromind es erneut. Bei einem erreichten Limit arbeitet das nächste Konto oder ein anderes Teammitglied weiter.</dd></div>
-<div><dt>Agents</dt><dd>Unter dem Team siehst du, wie viele Helfer die KIs gerade nutzen. Ein Klick zeigt Name, Zustand, Dauer und Tokens, soweit das Programm sie meldet. Laufende KIs kannst du dort einzeln anhalten.</dd></div>
+<div><dt>Talk to someone directly</dt><dd>Write <code>@Claude</code>, <code>@Codex</code> or the name of your own agent. The AIs pass work on the same way.</dd></div>
+<div><dt>Add files</dt><dd>Type <code>@</code> and a file name, use the plus, or paste an image from the clipboard.</dd></div>
+<div><dt>Review</dt><dd>A second AI can review every result before work continues. If it finds mistakes, the first one fixes them.</dd></div>
+<div><dt>When something fails</dt><dd>If the connection drops, Astromind tries again. If a limit is reached, the next account or another teammate carries on.</dd></div>
+<div><dt>Agents</dt><dd>Below the team you see how many helpers the AIs are using. Click to see name, state, duration and tokens, as far as the tool reports them. You can stop running AIs there one by one.</dd></div>
 </dl>
-<p>Mit dem Schalter oben links wechselst du zu <strong>Einzelgesprächen</strong>: eine KI, eigene Chats, eigenes Modell und auf Wunsch ein eigener Ordner.</p>
+<p>Use the switch in the top left corner to go to <strong>single chats</strong>: one AI, its own chats, its own model and, if you like, its own folder.</p>
 </section>
 <section>
-<h2 id="befehle">Befehle mit /</h2>
-<p>Tippe <code>/</code> in die Chatleiste. Die Vorschau zeigt Astro-Befehle und die Skills und Befehle, die in deinen KI-Programmen installiert sind.</p>
-<div class="table"><table><thead><tr><th>Befehl</th><th>Wirkung</th></tr></thead><tbody>
-<tr><td><code>/video Link Frage</code></td><td>Ein Video ansehen lassen</td></tr>
-<tr><td><code>/merken Link Thema</code></td><td>Referenzbilder aus einem Video in der Galaxie ablegen</td></tr>
-<tr><td><code>/notiz Thema</code></td><td>Wissen als verlinkte Notiz festhalten</td></tr>
-<tr><td><code>/pruefen Bereich</code></td><td>Auf Fehler prüfen und sie beheben</td></tr>
-<tr><td><code>/stand</code></td><td>Zusammenfassen, was fertig und was offen ist</td></tr>
-<tr><td><code>/karte</code> <code>/galaxie</code> <code>/bibliothek</code> <code>/terminal</code></td><td>Den jeweiligen Bereich öffnen</td></tr>
-<tr><td><code>/sicherungen</code></td><td>Frühere Stände im Finder zeigen</td></tr>
-<tr><td><code>/nutzung</code> <code>/plugins</code> <code>/einstellungen</code></td><td>Limits, Erweiterungen oder Einstellungen öffnen</td></tr>
-<tr><td><code>/stopp</code></td><td>Laufende Arbeit anhalten</td></tr>
+<h2 id="befehle">Commands with /</h2>
+<p>Type <code>/</code> in the chat bar. The preview shows Astro's commands plus the skills and commands installed in your AI tools.</p>
+<div class="table"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>/video link question</code></td><td>Have a video watched</td></tr>
+<tr><td><code>/remember link topic</code></td><td>Save reference images from a video to the galaxy</td></tr>
+<tr><td><code>/note topic</code></td><td>Save knowledge as a linked note</td></tr>
+<tr><td><code>/check area</code></td><td>Look for bugs and fix them</td></tr>
+<tr><td><code>/status</code></td><td>Sum up what's done and what's open</td></tr>
+<tr><td><code>/map</code> <code>/galaxy</code> <code>/library</code> <code>/terminal</code></td><td>Open that area</td></tr>
+<tr><td><code>/backups</code></td><td>Show earlier snapshots in Finder</td></tr>
+<tr><td><code>/usage</code> <code>/plugins</code> <code>/settings</code></td><td>Open limits, extensions or settings</td></tr>
+<tr><td><code>/stop</code></td><td>Stop the work in progress</td></tr>
 </tbody></table></div>
 </section>
 <section>
-<h2 id="konten">Konten und Limits</h2>
-<p>Claude läuft über Claude Code, ChatGPT über Codex und Gemini über Antigravity. Astromind nutzt die Anmeldung dieser Programme und sieht dein Passwort nie.</p>
+<h2 id="konten">Accounts and limits</h2>
+<p>Claude runs through Claude Code, ChatGPT through Codex and Gemini through Antigravity. Astromind uses the sign-in of these tools and never sees your password.</p>
 <ul>
-<li>Pro Anbieter kannst du mehrere Konten eintragen. Ist eines am Limit, macht das nächste weiter.</li>
-<li>Die Ringe in der Chatleiste zeigen das 5-Stunden-Limit. Ein Klick öffnet alle Limits.</li>
-<li>Mit GitHub kannst du Projekte klonen und hochladen und deine Einstellungen über einen geheimen Gist abgleichen. API-Schlüssel sind darin nie enthalten.</li>
+<li>You can add several accounts per provider. When one hits its limit, the next one carries on.</li>
+<li>The rings in the chat bar show the 5-hour limit. Click them to see all limits.</li>
+<li>With GitHub you can clone and push projects and sync your settings through a secret Gist. It never contains API keys.</li>
 </ul>
 </section>
 <section>
-<h2 id="api">Weitere KIs per API-Schlüssel</h2>
-<p>DeepSeek, Mistral, Groq, OpenRouter, xAI, OpenAI, Anthropic und jeder Anbieter mit OpenAI-kompatibler Schnittstelle können Teammitglied werden.</p>
+<h2 id="api">More AIs via API key</h2>
+<p>DeepSeek, Mistral, Groq, OpenRouter, xAI, OpenAI, Anthropic and any provider with an OpenAI-compatible interface can join the team.</p>
 <ol>
-<li><p>Öffne Einstellungen → <strong>Agenten</strong> und scrolle zu „Weitere KIs mit API-Schlüssel“.</p></li>
-<li><p>Klicke auf den Anbieter, zum Beispiel <strong>+ DeepSeek</strong>.</p></li>
-<li><p>Trage den Schlüssel von der Seite des Anbieters ein und speichere ihn. Danach erscheint die Liste seiner Modelle.</p></li>
-<li><p>Wähle ein Modell und klicke auf „Einstellungen speichern“. Ab jetzt plant Astro die KI mit ein.</p></li>
+<li><p>Open Settings → <strong>Agents</strong> and scroll to “More AIs with an API key”.</p></li>
+<li><p>Click the provider, for example <strong>+ DeepSeek</strong>.</p></li>
+<li><p>Enter the key from the provider's website and save it. The list of its models appears.</p></li>
+<li><p>Pick a model and click “Save settings”. From now on, Astro includes this AI in its plans.</p></li>
 </ol>
-<p>Für <strong>Ollama</strong> oder <strong>LM Studio</strong> auf deinem Mac wählst du „Eigener Anbieter“ und trägst die Adresse ein, zum Beispiel <code>http://localhost:11434/v1</code>. Andere Adressen müssen mit <code>https://</code> beginnen.</p>
-<p>API-Agenten lesen, suchen und ändern Dateien im Projektordner. Ein Terminal, das Internet und versteckte Dateien wie <code>.env</code> bekommen sie nicht. Der Anbieter rechnet nach Verbrauch ab. Schlüssel liegen verschlüsselt auf deinem Mac.</p>
+<p>For <strong>Ollama</strong> or <strong>LM Studio</strong> on your Mac, choose “Custom provider” and enter the address, for example <code>http://localhost:11434/v1</code>. Other addresses must start with <code>https://</code>.</p>
+<p>API agents read, search and edit files in the project folder. They get no terminal, no internet and no hidden files such as <code>.env</code>. The provider bills by usage. Keys are stored encrypted on your Mac.</p>
 </section>
 <section>
-<h2 id="plugins">Plugins und Skills</h2>
-<p>Klicke auf dein Konto und dann auf <strong>Erweiterungen</strong>, oder tippe <code>/plugins</code>. Dort suchst, installierst und entfernst du Plugins für Claude, Codex und Gemini.</p>
+<h2 id="plugins">Plugins and skills</h2>
+<p>Click your account, then <strong>Extensions</strong>, or type <code>/plugins</code>. There you can search, install and remove plugins for Claude, Codex and Gemini.</p>
 <ul>
-<li>Plugins gehören zum jeweiligen KI-Programm. Was du hier installierst, gilt auch außerhalb von Astromind.</li>
-<li>Gemini hat keinen eigenen Katalog. Du installierst per Name oder übernimmst deine Claude-Plugins.</li>
-<li>Eigene Skills legst du wie gewohnt in <code>~/.claude/skills</code> ab. Sie erscheinen in der <code>/</code>-Vorschau.</li>
+<li>Plugins belong to the AI tool itself. Whatever you install here also works outside Astromind.</li>
+<li>Gemini has no catalog of its own. Install by name or carry over your Claude plugins.</li>
+<li>Put your own skills in <code>~/.claude/skills</code> as usual. They show up in the <code>/</code> preview.</li>
 </ul>
-<p class="note">Plugins bringen eigenen Code mit. Installiere nur, was du vertraust.</p>
+<p class="note">Plugins bring their own code. Only install what you trust.</p>
 </section>
 <section>
-<h2 id="mcp">MCP-Server</h2>
-<p>MCP-Server geben den KIs zusätzliche Werkzeuge, zum Beispiel für Blender oder Roblox Studio. Der Knopf <strong>MCP</strong> in der Chatleiste zeigt alle verfügbaren Server und ihren Zustand.</p>
+<h2 id="mcp">MCP servers</h2>
+<p>MCP servers give the AIs extra tools, for example for Blender or Roblox Studio. The <strong>MCP</strong> button in the chat bar shows all available servers and their state.</p>
 <dl class="facts">
-<div><dt>Für ein Projekt</dt><dd>Lege eine <code>.mcp.json</code> in den Projektordner. Im MCP-Menü siehst du den Befehl und gibst ihn einmal frei.</dd></div>
-<div><dt>Für alle Projekte</dt><dd>Richte den Server in Claude Code, Codex oder Gemini ein. Mit „MCP-Server teilen“ bekommen ihn auch Claude und Codex untereinander.</dd></div>
-<div><dt>Gemini</dt><dd>Gemini nimmt Server nur aus seiner eigenen Konfiguration. Im MCP-Menü trägt „Einrichten“ die Astromind-Werkzeuge dort ein.</dd></div>
+<div><dt>For one project</dt><dd>Put an <code>.mcp.json</code> in the project folder. The MCP menu shows you the command, and you approve it once.</dd></div>
+<div><dt>For all projects</dt><dd>Set up the server in Claude Code, Codex or Gemini. With “Share MCP servers”, Claude and Codex also get each other's.</dd></div>
+<div><dt>Gemini</dt><dd>Gemini only takes servers from its own configuration. “Set up” in the MCP menu adds the Astromind tools there.</dd></div>
 </dl>
 <pre><code>{
   "mcpServers": {
     "blender": { "command": "uvx", "args": ["blender-mcp"] }
   }
 }</code></pre>
-<p>Astromind bringt drei eigene Werkzeuge mit: Notizen der Galaxie, Videos ansehen und Mac steuern.</p>
-<p class="note">MCP-Server laufen außerhalb der Sandbox der KIs. Gib nur Server frei, die du kennst.</p>
+<p>Astromind brings three tools of its own: galaxy notes, watching videos and Mac control.</p>
+<p class="note">MCP servers run outside the AIs' sandbox. Only approve servers you know.</p>
 </section>
 <section>
-<h2 id="mac">Mac steuern</h2>
-<p>Mit „Mac steuern“ bedienen deine KIs andere Apps: klicken, tippen, Menüs öffnen, warten. Sie lesen dafür den Text der Fenster statt Bildschirmfotos und erledigen viele Schritte in einem Aufruf. Das geht schneller und spart Tokens.</p>
+<h2 id="mac">Mac control</h2>
+<p>With “Mac control”, your AIs operate other apps: click, type, open menus, wait. They read the text of the windows instead of screenshots and do many steps in one call. That's faster and saves tokens.</p>
 <ol>
-<li><p>Schalte es unter Einstellungen → Allgemein → „Mac steuern“ ein.</p></li>
-<li><p>Klicke auf „Bedienungshilfen erlauben“ und aktiviere Astromind in den Systemeinstellungen. „Bildschirmaufnahme“ brauchst du nur für Bilder von Fenstern.</p></li>
-<li><p>Gib einen Auftrag, zum Beispiel: „Lege in Discord die Kanäle regeln, news und hilfe an.“</p></li>
+<li><p>Turn it on under Settings → General → “Mac control”.</p></li>
+<li><p>Click “Allow Accessibility” and enable Astromind in System Settings. You only need “Screen Recording” for pictures of windows.</p></li>
+<li><p>Give a task, for example: “Create the channels rules, news and help in Discord.”</p></li>
 </ol>
-<p>Terminal, Finder, Passwort-Apps, Systemeinstellungen und Astromind selbst sind gesperrt. Passwortfelder füllen die KIs nie aus.</p>
-<p class="note">Die Funktion wirkt außerhalb des Projektordners und ist deshalb ab Werk aus. Bleib dabei, wenn eine KI in wichtigen Apps arbeitet. Nach einem Update fragt macOS eventuell erneut nach der Erlaubnis.</p>
+<p>Terminal, Finder, password apps, System Settings and Astromind itself are blocked. The AIs never fill in password fields.</p>
+<p class="note">This feature reaches beyond the project folder, so it's off by default. Stay close when an AI works in important apps. After an update, macOS may ask for permission again.</p>
 </section>
 <section>
-<h2 id="galaxie">Galaxie, Bibliothek und Karte</h2>
-<figure><img src="assets/karte.webp" width="1600" height="1029" loading="lazy" alt="Karte eines Projekts als schwarzes Loch"></figure>
+<h2 id="galaxie">Galaxy, library and map</h2>
+<figure><img src="assets/karte.webp" width="1600" height="1029" loading="lazy" alt="Map of a project as a black hole"></figure>
 <dl class="facts">
-<div><dt>Galaxie</dt><dd>Die Notizen deines Projekts: normale Markdown-Dateien, kompatibel mit Obsidian, mit <code>[[Links]]</code>, Tags, Rückverweisen und Canvas. Einen vorhandenen Vault öffnest du einfach als Projekt.</dd></div>
-<div><dt>Bibliothek</dt><dd>Alle Bilder, Videos, Dokumente und Tondateien, die deine KIs erstellt haben. Videos und Ton spielt Astromind selbst ab.</dd></div>
-<div><dt>Karte</dt><dd>Jede Notiz, Datei und Nachricht ist ein Stern. Du kannst suchen, drehen, zoomen und mit dem Zeitstrahl zurückgehen.</dd></div>
+<div><dt>Galaxy</dt><dd>Your project's notes: plain Markdown files, compatible with Obsidian, with <code>[[links]]</code>, tags, backlinks and Canvas. Open an existing vault simply as a project.</dd></div>
+<div><dt>Library</dt><dd>All images, videos, documents and audio files your AIs have made. Astromind plays video and audio itself.</dd></div>
+<div><dt>Map</dt><dd>Every note, file and message is a star. Search, rotate, zoom, and go back in time with the timeline.</dd></div>
 </dl>
-<p>Den Player steuerst du mit der Leertaste und den Pfeiltasten. Er merkt sich die Stelle, bis du die App beendest. Formate, die macOS-Browser nicht kennen, etwa MKV, öffnet weiterhin deine Standard-App.</p>
+<p>Control the player with the space bar and arrow keys. It remembers the position until you quit the app. Formats browsers don't know, such as MKV, still open in your default app.</p>
 </section>
 <section>
-<h2 id="einstellungen">Einstellungen</h2>
-<h3>Allgemein</h3>
-<div class="table"><table><thead><tr><th>Einstellung</th><th>Bedeutung</th></tr></thead><tbody>
-<tr><td>Plan sofort starten</td><td>Aus: Du siehst den Plan zuerst und startest ihn selbst.</td></tr>
-<tr><td>Max. Weitergaben</td><td>Wie oft KIs einander pro Auftrag Arbeit geben dürfen. Begrenzt den Verbrauch.</td></tr>
-<tr><td>Standard für alle KIs</td><td>„Nur Projektordner“ oder „Volle Rechte“. Pro Agent änderbar.</td></tr>
-<tr><td>Projektbeschreibung</td><td>Beim ersten Öffnen automatisch schreiben. Das kostet eine kleine Anfrage.</td></tr>
-<tr><td>Videos ansehen</td><td>Für Links aus dem Internet einmalig einrichten.</td></tr>
-<tr><td>Projekt vor jedem Lauf sichern</td><td>Hebt die letzten acht Stände auf.</td></tr>
-<tr><td>Prüfung vor Weitergabe</td><td>Wer prüft und wie oft nachgebessert wird.</td></tr>
+<h2 id="einstellungen">Settings</h2>
+<h3>General</h3>
+<div class="table"><table><thead><tr><th>Setting</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Start plans right away</td><td>Off: you see the plan first and start it yourself.</td></tr>
+<tr><td>Max. handoffs</td><td>How often AIs may pass work to each other per task. Limits usage.</td></tr>
+<tr><td>Default for all AIs</td><td>“Project folder only” or “Full access”. Can be changed per agent.</td></tr>
+<tr><td>Project description</td><td>Write it automatically the first time you open a project. Costs one small request.</td></tr>
+<tr><td>Watch videos</td><td>Set up once for links from the internet.</td></tr>
+<tr><td>Back up the project before each run</td><td>Keeps the last eight snapshots.</td></tr>
+<tr><td>Review before handoff</td><td>Who reviews, and how many rounds of fixes there are.</td></tr>
 </tbody></table></div>
-<h3>Agenten</h3>
-<p>Name, Stärken, Modell, Denkaufwand, Farbe, Rechte und Konto je Teammitglied. Du kannst dieselbe KI mehrfach mit verschiedenen Aufgaben anlegen.</p>
+<h3>Agents</h3>
+<p>Name, strengths, model, reasoning effort, color, permissions and account for each teammate. You can add the same AI several times with different jobs.</p>
 <h3>Astro</h3>
-<p>Welche KI plant, und wie sich die Figur verhält: Aktivität, Tempo, Größe, Augen und Sprechblasen. Die Figur läuft nur auf deinem Mac und verbraucht keine Tokens.</p>
-<h3>Aussehen</h3>
-<p>Dunkel, Hell oder eigene Farben für Hintergrund, Schrift und Akzent. Dazu Schriftgröße, Bewegung im Hintergrund und die Startanimation, bei der Astromind lädt und nach Updates sucht. Zu blasse Schrift gleicht Astromind an, damit alles lesbar bleibt.</p>
-<h3>Tokens sparen</h3>
-<p>Im Sparmodus bekommt Claude nur die MCP-Server des Projekts statt aller Verbindungen deines Kontos. Einzelne kannst du behalten.</p>
+<p>Which AI plans, and how the character behaves: activity, speed, size, eyes and speech bubbles. The character runs only on your Mac and uses no tokens.</p>
+<h3>Appearance</h3>
+<p>Dark, light or your own colors for background, text and accent. Plus font size, background motion and the start animation, during which Astromind loads and looks for updates. Astromind adjusts text that's too pale so everything stays readable.</p>
+<h3>Save tokens</h3>
+<p>In saver mode, Claude only gets the project's MCP servers instead of every connection in your account. You can keep individual ones.</p>
 </section>
 <section>
-<h2 id="astron">Eigene Designs: das .astron-Format</h2>
-<p>Eine <code>.astron</code>-Datei beschreibt das Aussehen der Karte. Sie ist reiner Text im JSON-Format und enthält nur Zahlen, Farben und Formeln, nie Programmcode. Du kannst sie mit jedem Texteditor schreiben, höchstens 64 KB groß.</p>
-<p>Zum Laden ziehst du die Datei auf die Karte oder klickst dort auf „Importieren“. „Exportieren“ speichert das aktuelle Aussehen als Vorlage. Auf der <a class="in" href="designs.html#community">Design-Seite</a> kannst du deine Datei prüfen.</p>
-<h3>Aufbau</h3>
+<h2 id="astron">Your own designs: the .astron format</h2>
+<p>An <code>.astron</code> file describes how the map looks. It's plain text in JSON format and contains only numbers, colors and formulas, never program code. Write it in any text editor, 64 KB at most. The keywords come from German; the tables explain every one.</p>
+<p>To load it, drop the file on the map or click “Import” there. “Export” saves the current look as a template. On the <a class="in" href="designs.html#community">designs page</a> you can check your file.</p>
+<h3>Structure</h3>
 <pre><code>{
   "astron": 1,
-  "name": "Mein Design",
-  "autor": "Dein Name",
+  "name": "My design",
+  "autor": "Your name",
   "form": "galaxie",
   "farben": ["#ffffff", "#ff7a1a", "#b3123c"],
   "hintergrund": "#060102",
   "gestalt": { "arme": 6, "windung": 1.6, "leuchten": 2 }
 }</code></pre>
-<div class="table"><table><thead><tr><th>Feld</th><th>Bedeutung</th></tr></thead><tbody>
-<tr><td><code>astron</code></td><td>Version des Formats, immer <code>1</code></td></tr>
-<tr><td><code>form</code></td><td><code>loch</code>, <code>galaxie</code> oder <code>frei</code></td></tr>
-<tr><td><code>farben</code></td><td>Genau drei Farben: innen, Mitte, außen</td></tr>
-<tr><td><code>hintergrund</code></td><td>Farbe des Himmels</td></tr>
-<tr><td><code>gestalt</code></td><td>Feineinstellung, siehe unten. Alles darin ist freiwillig.</td></tr>
+<div class="table"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>astron</code></td><td>Version of the format, always <code>1</code></td></tr>
+<tr><td><code>form</code></td><td><code>loch</code> (black hole), <code>galaxie</code> (galaxy) or <code>frei</code> (free form)</td></tr>
+<tr><td><code>farben</code></td><td>Exactly three colors: inside, middle, outside</td></tr>
+<tr><td><code>hintergrund</code></td><td>Color of the sky</td></tr>
+<tr><td><code>gestalt</code></td><td>Fine-tuning, see below. Everything in it is optional.</td></tr>
 </tbody></table></div>
-<h3>Werte in „gestalt“</h3>
-<div class="table"><table><thead><tr><th>Wert</th><th>Bereich</th><th>Wirkung</th></tr></thead><tbody>
-<tr><td><code>arme</code></td><td>1 bis 8</td><td>Zahl der Spiralarme</td></tr>
-<tr><td><code>windung</code></td><td>0 bis 9</td><td>Wie eng sich die Arme drehen</td></tr>
-<tr><td><code>kern</code></td><td>0 bis 0.7</td><td>Anteil der Teilchen in der Mitte</td></tr>
-<tr><td><code>streuung</code></td><td>0.2 bis 2.5</td><td>Scharfe oder weiche Arme</td></tr>
-<tr><td><code>dicke</code></td><td>0.1 bis 5</td><td>Höhe der Scheibe</td></tr>
-<tr><td><code>ringe</code></td><td>0 bis 8</td><td>Zahl der festen Ringe</td></tr>
-<tr><td><code>klumpen</code></td><td>0 bis 1</td><td>Teilchen sammeln sich an Knoten</td></tr>
-<tr><td><code>teilchen</code></td><td>0.3 bis 2.5</td><td>Menge der Teilchen</td></tr>
-<tr><td><code>neigung</code></td><td>-1.4 bis 1.4</td><td>Kippung zur Kamera</td></tr>
-<tr><td><code>tempo</code></td><td>-3 bis 3</td><td>Geschwindigkeit, negativ dreht rückwärts</td></tr>
-<tr><td><code>leuchten</code> <code>nebel</code> <code>sterne</code></td><td>bis 3</td><td>Helligkeit, Nebel und Sternenhimmel</td></tr>
+<h3>Values in “gestalt”</h3>
+<div class="table"><table><thead><tr><th>Value</th><th>Range</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>arme</code></td><td>1 to 8</td><td>Number of spiral arms</td></tr>
+<tr><td><code>windung</code></td><td>0 to 9</td><td>How tightly the arms wind</td></tr>
+<tr><td><code>kern</code></td><td>0 to 0.7</td><td>Share of particles in the center</td></tr>
+<tr><td><code>streuung</code></td><td>0.2 to 2.5</td><td>Sharp or soft arms</td></tr>
+<tr><td><code>dicke</code></td><td>0.1 to 5</td><td>Height of the disk</td></tr>
+<tr><td><code>ringe</code></td><td>0 to 8</td><td>Number of solid rings</td></tr>
+<tr><td><code>klumpen</code></td><td>0 to 1</td><td>Particles gather in clumps</td></tr>
+<tr><td><code>teilchen</code></td><td>0.3 to 2.5</td><td>Amount of particles</td></tr>
+<tr><td><code>neigung</code></td><td>-1.4 to 1.4</td><td>Tilt towards the camera</td></tr>
+<tr><td><code>tempo</code></td><td>-3 to 3</td><td>Speed, negative spins backwards</td></tr>
+<tr><td><code>leuchten</code> <code>nebel</code> <code>sterne</code></td><td>up to 3</td><td>Brightness, mist and starry sky</td></tr>
 </tbody></table></div>
-<p>Für <code>frei</code> gelten <code>neigung</code>, <code>tempo</code>, <code>leuchten</code>, <code>nebel</code> und <code>sterne</code>.</p>
+<p>For <code>frei</code>, only <code>neigung</code>, <code>tempo</code>, <code>leuchten</code>, <code>nebel</code> and <code>sterne</code> apply.</p>
 </section>
 <section>
-<h2 id="frei">Freie Formen: Gehirn, Baum, alles andere</h2>
-<p>Mit <code>"form": "frei"</code> baust du jede Form selbst. Sie besteht aus bis zu 16 <strong>Bauteilen</strong> mit zusammen höchstens 160 000 Punkten. Die Einträge deines Projekts setzen sich als Sterne auf diese Punkte.</p>
-<p>Der Raum reicht in jede Richtung von etwa -1 bis 1: <code>x</code> nach rechts, <code>y</code> nach oben, <code>z</code> zur Kamera.</p>
-<h3>Gemeinsame Felder aller Bauteile</h3>
-<div class="table"><table><thead><tr><th>Feld</th><th>Bereich</th><th>Wirkung</th></tr></thead><tbody>
-<tr><td><code>groesse</code></td><td>0.2 bis 14</td><td>Größe der Punkte</td></tr>
-<tr><td><code>hell</code></td><td>0 bis 3</td><td>Helligkeit</td></tr>
-<tr><td><code>farben</code></td><td>drei Farben</td><td>Eigene Farben nur für dieses Bauteil. Ohne Angabe gelten die Farben des Designs. Ab Astromind 1.0.1.</td></tr>
-<tr><td><code>ab</code>, <code>bis</code></td><td>0 bis 1</td><td>Wann das Bauteil während des Aufbaus wächst. 0 ist der Anfang, 1 das Ende.</td></tr>
+<h2 id="frei">Free forms: brain, tree, anything else</h2>
+<p>With <code>"form": "frei"</code> you build any shape yourself. It consists of up to 16 <strong>parts</strong> with 160,000 points in total at most. Your project's entries settle on these points as stars.</p>
+<p>Space reaches from about -1 to 1 in every direction: <code>x</code> to the right, <code>y</code> up, <code>z</code> towards the camera.</p>
+<h3>Fields shared by all parts</h3>
+<div class="table"><table><thead><tr><th>Field</th><th>Range</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>groesse</code></td><td>0.2 to 14</td><td>Size of the points</td></tr>
+<tr><td><code>hell</code></td><td>0 to 3</td><td>Brightness</td></tr>
+<tr><td><code>farben</code></td><td>three colors</td><td>Colors for this part only. Without them, the design's colors apply. Since Astromind 1.0.1.</td></tr>
+<tr><td><code>ab</code>, <code>bis</code></td><td>0 to 1</td><td>When the part grows during build-up. 0 is the start, 1 the end.</td></tr>
 </tbody></table></div>
-<h3>zweige: Nerven, Wurzeln, Blitze</h3>
-<p>Zweige wachsen von Startpunkten los und verzweigen sich. Sie bleiben in dem Raum, den du mit <code>raum</code> vorgibst: Dort, wo die Formel größer als 0 ist, dürfen sie hin.</p>
+<h3>zweige (branches): nerves, roots, lightning</h3>
+<p>Branches grow from starting points and split up. They stay inside the space you define with <code>raum</code>: wherever the formula is greater than 0, they may go.</p>
 <pre><code>{ "art": "zweige", "start": [[0, -0.9, 0]], "zahl": 300, "laenge": 26,
   "schritt": 0.035, "kurve": 0.5, "richtung": [0, 0.6, 0],
   "raum": "1 - x^2 - y^2 - z^2" }</code></pre>
-<div class="table"><table><thead><tr><th>Feld</th><th>Wirkung</th></tr></thead><tbody>
-<tr><td><code>zahl</code>, <code>laenge</code>, <code>schritt</code></td><td>Anzahl der Zweige, Schritte je Zweig und Länge eines Schritts</td></tr>
-<tr><td><code>kurve</code></td><td>0 wächst gerade, 2 sehr verschlungen</td></tr>
-<tr><td><code>richtung</code></td><td>Wohin alles eher wächst</td></tr>
-<tr><td><code>dichte</code>, <code>dicke</code></td><td>Punkte je Schritt und Breite der Bahn</td></tr>
-<tr><td><code>saat</code></td><td>Eine andere Zahl ergibt andere Zweige</td></tr>
-<tr><td><code>ton</code></td><td>Startfarbe, 0 innen bis 1 außen</td></tr>
+<div class="table"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>zahl</code>, <code>laenge</code>, <code>schritt</code></td><td>Number of branches, steps per branch and length of a step</td></tr>
+<tr><td><code>kurve</code></td><td>0 grows straight, 2 very twisted</td></tr>
+<tr><td><code>richtung</code></td><td>The direction everything tends to grow in</td></tr>
+<tr><td><code>dichte</code>, <code>dicke</code></td><td>Points per step and width of the path</td></tr>
+<tr><td><code>saat</code></td><td>A different number gives different branches</td></tr>
+<tr><td><code>ton</code></td><td>Starting color, 0 inside to 1 outside</td></tr>
 </tbody></table></div>
-<h3>baum: Stamm, Äste und Laub</h3>
-<p>Ein Stamm teilt sich Ebene für Ebene. Die Farbe läuft vom Boden bis in die Spitzen, und in derselben Richtung wächst er auch. Für Laub oder Blüten nimmst du ein zweites Bauteil mit denselben Werten und <code>"zeige": "laub"</code>. Ab Astromind 1.0.1.</p>
+<h3>baum (tree): trunk, branches and leaves</h3>
+<p>A trunk splits level by level. The color runs from the ground to the tips, and it grows in the same direction. For leaves or blossoms, add a second part with the same values and <code>"zeige": "laub"</code>. Since Astromind 1.0.1.</p>
 <pre><code>{ "art": "baum", "anzahl": 9000, "start": [0, -0.7, 0],
   "hoehe": 0.45, "stamm": 0.1, "ebenen": 7, "teilung": 2.2,
   "winkel": 0.55, "kuerzer": 0.76, "breite": 1.3, "saat": 21 }</code></pre>
-<div class="table"><table><thead><tr><th>Feld</th><th>Wirkung</th></tr></thead><tbody>
-<tr><td><code>zeige</code></td><td><code>holz</code> (Standard) oder <code>laub</code></td></tr>
-<tr><td><code>anzahl</code></td><td>Zahl der Punkte</td></tr>
-<tr><td><code>start</code>, <code>richtung</code></td><td>Fuß des Stamms und wohin er wächst</td></tr>
-<tr><td><code>hoehe</code>, <code>stamm</code></td><td>Länge und Dicke des Stamms</td></tr>
-<tr><td><code>ebenen</code></td><td>Wie oft sich die Äste teilen (1 bis 9)</td></tr>
-<tr><td><code>teilung</code></td><td>Neue Äste pro Gabelung (1 bis 4). Am Stamm sind es zwei mehr.</td></tr>
-<tr><td><code>winkel</code>, <code>kuerzer</code></td><td>Wie weit Äste abstehen und wie viel kürzer jede Ebene ist</td></tr>
-<tr><td><code>kurve</code>, <code>zug</code>, <code>breite</code></td><td>Krümmung, Zug nach oben (über 0) oder unten (unter 0), Breite der Krone</td></tr>
-<tr><td><code>saat</code></td><td>Andere Zahl, anderer Baum. Holz und Laub brauchen dieselbe.</td></tr>
-<tr><td><code>bueschel</code>, <code>anteil</code></td><td>Nur für Laub: Größe der Büschel und welcher Teil der Zweigspitzen welches trägt</td></tr>
+<div class="table"><table><thead><tr><th>Field</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>zeige</code></td><td><code>holz</code> (wood, default) or <code>laub</code> (leaves)</td></tr>
+<tr><td><code>anzahl</code></td><td>Number of points</td></tr>
+<tr><td><code>start</code>, <code>richtung</code></td><td>Foot of the trunk and where it grows</td></tr>
+<tr><td><code>hoehe</code>, <code>stamm</code></td><td>Length and thickness of the trunk</td></tr>
+<tr><td><code>ebenen</code></td><td>How often the branches split (1 to 9)</td></tr>
+<tr><td><code>teilung</code></td><td>New branches per fork (1 to 4). The trunk gets two more.</td></tr>
+<tr><td><code>winkel</code>, <code>kuerzer</code></td><td>How far branches stick out and how much shorter each level is</td></tr>
+<tr><td><code>kurve</code>, <code>zug</code>, <code>breite</code></td><td>Curvature, pull upwards (above 0) or downwards (below 0), width of the crown</td></tr>
+<tr><td><code>saat</code></td><td>Different number, different tree. Wood and leaves need the same one.</td></tr>
+<tr><td><code>bueschel</code>, <code>anteil</code></td><td>Leaves only: size of the tufts and what share of the branch tips carries them</td></tr>
 </tbody></table></div>
-<h3>linie: Kurven durch Punkte</h3>
+<h3>linie (line): curves through points</h3>
 <pre><code>{ "art": "linie", "punkte": [[-0.8, 0, 0], [0, 0.6, 0], [0.8, 0, 0]],
   "anzahl": 1500, "dicke": 0.02, "rund": true }</code></pre>
-<h3>punkte: jeder Punkt von Hand</h3>
-<p>Bis zu 4 000 Einträge <code>[x, y, z, ton, zeit]</code>. Damit kannst du auch 3D-Modelle übernehmen, die du als Punktliste ausgibst.</p>
-<h3>formel: Flächen und Körper berechnen</h3>
-<p>Astromind rechnet die Formeln für jeden Punkt einmal aus. <code>u</code>, <code>v</code> und <code>w</code> sind Zufallszahlen von 0 bis 1, <code>i</code> ist die Nummer des Punkts und <code>n</code> die Anzahl. Zwischenergebnisse legst du in <code>werte</code> ab; sie werden von oben nach unten berechnet.</p>
+<h3>punkte (points): every point by hand</h3>
+<p>Up to 4,000 entries <code>[x, y, z, ton, zeit]</code>. You can also bring in 3D models that you export as a list of points.</p>
+<h3>formel (formula): calculate surfaces and solids</h3>
+<p>Astromind evaluates the formulas once for each point. <code>u</code>, <code>v</code> and <code>w</code> are random numbers from 0 to 1, <code>i</code> is the number of the point and <code>n</code> the total. Put intermediate results in <code>werte</code>; they are calculated from top to bottom.</p>
 <pre><code>{ "art": "formel", "anzahl": 8000,
   "werte": { "h": "1 - 2*u", "k": "sqrt(1 - h^2)", "a": "2*pi*v" },
   "x": "k*cos(a)", "y": "h", "z": "k*sin(a)",
   "ton": "0.5 + 0.5*rausch(3*a, 4*h)", "zeit": "0.5 + 0.5*h" }</code></pre>
-<p>Das ist eine Kugel, die von unten nach oben wächst. <code>ton</code> wählt die Farbe, <code>zeit</code> den Moment, in dem der Punkt erscheint; beide gehen von 0 bis 1.</p>
-<div class="table"><table><thead><tr><th>Erlaubt</th><th></th></tr></thead><tbody>
-<tr><td>Rechnen</td><td><code>+ - * / % ^ ( ) &lt; &gt;</code> und <code>pi</code></td></tr>
-<tr><td>Winkel</td><td><code>sin cos tan asin acos atan atan2</code> (Bogenmaß)</td></tr>
-<tr><td>Zahlen</td><td><code>abs sqrt exp log floor round sign min max pow</code></td></tr>
-<tr><td>Formen</td><td><code>clamp(x, von, bis)</code>, <code>mix(a, b, anteil)</code>, <code>smooth(von, bis, x)</code></td></tr>
-<tr><td>Auswahl</td><td><code>wenn(bedingung, dann, sonst)</code></td></tr>
-<tr><td>Zufall</td><td><code>rausch(x, y, z)</code> weich von -1 bis 1, <code>zufall(x, y, z)</code> von 0 bis 1</td></tr>
+<p>This is a sphere that grows from bottom to top. <code>ton</code> picks the color, <code>zeit</code> the moment the point appears; both go from 0 to 1.</p>
+<div class="table"><table><thead><tr><th>Allowed</th><th></th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td><code>+ - * / % ^ ( ) &lt; &gt;</code> and <code>pi</code></td></tr>
+<tr><td>Angles</td><td><code>sin cos tan asin acos atan atan2</code> (radians)</td></tr>
+<tr><td>Numbers</td><td><code>abs sqrt exp log floor round sign min max pow</code></td></tr>
+<tr><td>Shapes</td><td><code>clamp(x, from, to)</code>, <code>mix(a, b, share)</code>, <code>smooth(from, to, x)</code></td></tr>
+<tr><td>Choice</td><td><code>wenn(condition, then, else)</code></td></tr>
+<tr><td>Randomness</td><td><code>rausch(x, y, z)</code> smooth noise from -1 to 1, <code>zufall(x, y, z)</code> random from 0 to 1</td></tr>
 </tbody></table></div>
-<h3>aufbau und bewegung</h3>
+<h3>aufbau (build-up) and bewegung (motion)</h3>
 <pre><code>"aufbau":   { "dauer": 22, "mit": "zeit" },
 "bewegung": { "drehung": 0.12, "atmen": 0.01, "impulse": 1.6,
               "impulstempo": 0.9, "funkeln": 0.35 }</code></pre>
 <ul>
-<li><code>dauer</code>: Sekunden, bis die Form steht (0 bis 120).</li>
-<li><code>mit</code>: <code>"projekt"</code> lässt die Form mit der Zahl deiner Dateien und Einträge wachsen: erst schnell, dann immer mächtiger bis 10 000. <code>"zeit"</code> baut sie immer ganz auf.</li>
-<li><code>voll</code>: Zahl der Einträge bis zur vollen Größe (10 bis 200000), nur mit <code>"projekt"</code>. Ohne Angabe sind es 10 000.</li>
-<li><code>impulse</code>: Lichtwellen, die in Wuchsrichtung durch die Form laufen.</li>
+<li><code>dauer</code>: seconds until the shape is complete (0 to 120).</li>
+<li><code>mit</code>: <code>"projekt"</code> lets the shape grow with the number of your files and entries: quickly at first, then ever mightier up to 10,000. <code>"zeit"</code> always builds it completely.</li>
+<li><code>voll</code>: number of entries until full size (10 to 200000), only with <code>"projekt"</code>. The default is 10,000.</li>
+<li><code>impulse</code>: waves of light that run through the shape in the direction it grows.</li>
 </ul>
-<h3>Beispiel: ein kleiner Baum</h3>
+<h3>Example: a small tree</h3>
 <pre><code>{
-  "astron": 1, "name": "Baum", "form": "frei",
+  "astron": 1, "name": "Tree", "form": "frei",
   "farben": ["#fff3d6", "#7ddc8a", "#1f7a4d"],
   "aufbau": { "dauer": 18, "mit": "zeit" },
   "bewegung": { "drehung": 0.1, "impulse": 0.6 },
@@ -325,30 +326,30 @@
       "raum": "0.7 - x^2 - (y - 0.35)^2 - z^2" }
   ]
 }</code></pre>
-<p>Der <a class="in" href="designs/Tree%20of%20Time.astron" download>Tree of Time</a> zeigt, wie weit das geht: drei Bauteile vom Typ <code>baum</code> mit gleicher Saat für Äste, Laub und Blüten, dazu Formeln für die Wolken der Krone, Wurzeln, Licht im Stamm und schwebende Funken. Das <a class="in" href="designs/Gehirn.astron" download>Gehirn</a> ist einfacher gebaut: Zweige als Nerven, zwei Formeln für Hirnrinde und Kleinhirn und eine Linie als Hirnstamm. Öffne es im Texteditor und ändere, was du magst. Du kannst auch eine KI bitten, dir ein Design zu schreiben, wenn du ihr diese Seite gibst.</p>
+<p>The <a class="in" href="designs/Tree%20of%20Time.astron" download>Tree of Time</a> shows how far this goes: three parts of type <code>baum</code> with the same seed for branches, leaves and blossoms, plus formulas for the clouds of the crown, roots, light in the trunk and floating sparks. The <a class="in" href="designs/Brain.astron" download>Brain</a> is simpler: branches as nerves, two formulas for cortex and cerebellum and a line as the brain stem. Open it in a text editor and change whatever you like. You can also ask an AI to write a design for you if you give it this page.</p>
 </section>
 <section>
-<h2 id="daten">Daten und Sicherheit</h2>
+<h2 id="daten">Data and security</h2>
 <ul>
-<li>Astromind hat keinen eigenen Server und keine Telemetrie. Aufträge gehen direkt an den Anbieter der KI.</li>
-<li>Verlauf und Beschreibung liegen im Projekt unter <code>.astromind/</code>. Mit dem Ordner löschst du sie.</li>
-<li>Claude und Codex sind ab Werk auf den Projektordner begrenzt. Gemini lässt sich nicht zuverlässig einsperren.</li>
-<li>Skripte und Programme, die eine KI erstellt hat, startet Astromind nie per Klick. Es zeigt sie im Finder.</li>
-<li>Updates sind unterschrieben. Astromind prüft Unterschrift und Prüfsumme, bevor es etwas einspielt.</li>
+<li>Astromind has no server of its own and no telemetry. Tasks go straight to the AI's provider.</li>
+<li>History and description live in your project under <code>.astromind/</code>. Delete the folder and they're gone.</li>
+<li>By default, Claude and Codex are limited to the project folder. Gemini can't be confined reliably.</li>
+<li>Astromind never launches scripts or programs made by an AI on click. It shows them in Finder.</li>
+<li>Updates are signed. Astromind checks signature and checksum before applying anything.</li>
 </ul>
 </section>
 <section>
-<h2 id="hilfe">Hilfe bei Problemen</h2>
-<details><summary>Eine KI antwortet nicht</summary><p>Prüfe unter Einstellungen → Konten den Status und melde dich bei Bedarf neu an. Unter <code>/nutzung</code> siehst du, ob ein Limit erreicht ist.</p></details>
-<details><summary>Ein MCP-Server erscheint nicht</summary><p>Öffne das MCP-Menü und klicke auf „Neu prüfen“. Projektserver musst du einmal freigeben.</p></details>
-<details><summary>„Mac steuern“ findet keine Knöpfe</summary><p>Manche Apps, vor allem Spiele, geben ihre Oberfläche nicht als Text frei. Dann bleiben nur Tastenkürzel und Menüs. Prüfe außerdem, ob Astromind in den Bedienungshilfen aktiv ist.</p></details>
-<details><summary>Ich will zu einem früheren Stand zurück</summary><p>Tippe <code>/sicherungen</code>. Dort liegen Kopien deines Projekts von vor den letzten Läufen.</p></details>
-<details><summary>Mein Mac wird warm</summary><p>Schalte unter Aussehen die „Bewegung im Hintergrund“ aus oder blende die Figur unter Astro aus. Liegt das Fenster im Hintergrund, ruhen die Animationen von selbst.</p></details>
+<h2 id="hilfe">Troubleshooting</h2>
+<details><summary>An AI doesn't answer</summary><p>Check the status under Settings → Accounts and sign in again if needed. <code>/usage</code> shows whether a limit is reached.</p></details>
+<details><summary>An MCP server doesn't show up</summary><p>Open the MCP menu and click “Check again”. Project servers need your approval once.</p></details>
+<details><summary>“Mac control” finds no buttons</summary><p>Some apps, especially games, don't expose their interface as text. That leaves only shortcuts and menus. Also check that Astromind is enabled under Accessibility.</p></details>
+<details><summary>I want to go back to an earlier state</summary><p>Type <code>/backups</code>. It holds copies of your project from before the latest runs.</p></details>
+<details><summary>My Mac gets warm</summary><p>Turn off “Background motion” under Appearance or hide the character under Astro. When the window is in the background, animations pause by themselves.</p></details>
 </section>
     </main>
   </div>
 
 
-  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Fußzeile"><a href="docs.html">Dokumentation</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">Alle Versionen</a></nav></footer>
+  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Footer"><a href="docs.html">Docs</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">All versions</a><a href="https://discord.gg/gtqsaEbrtp">Discord</a></nav></footer>
 </body>
 </html>

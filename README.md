@@ -1,19 +1,19 @@
 # Astromind
 
-Claude, Codex und Gemini arbeiten gemeinsam in deinem Projektordner. Astromind plant die Schritte, verteilt die Aufgaben und merkt sich, was im Projekt passiert ist.
+Claude, Codex and Gemini work together in your project folder. Astromind plans the steps, hands out the tasks and remembers what happened in the project.
 
-**[Website](https://tjstea.github.io/astromind/)** · **[Dokumentation](https://tjstea.github.io/astromind/docs.html)** · **[Neueste Version laden](https://github.com/TJSTEA/astromind/releases/latest)**
+**[Website](https://tjstea.github.io/astromind/)** · **[Docs](https://tjstea.github.io/astromind/docs.html)** · **[Download the latest version](https://github.com/TJSTEA/astromind/releases/latest)** · **[Discord](https://discord.gg/gtqsaEbrtp)**
 
-Du brauchst einen Mac mit macOS 13 oder neuer und ein Konto bei mindestens einem der drei Anbieter.
+You need a Mac with macOS 13 or later and an account with at least one of the three providers.
 
-## Installieren
+## Install
 
-1. Lade die DMG-Datei: `arm64` für Macs mit Apple-Chip, `x64` für Intel.
-2. Zieh Astromind in den Programme-Ordner.
-3. Beim ersten Start meldet macOS, dass es den Entwickler nicht prüfen kann. Öffne Systemeinstellungen → Datenschutz & Sicherheit und klicke auf „Dennoch öffnen“.
+1. Download the DMG file: `arm64` for Macs with an Apple chip, `x64` for Intel.
+2. Drag Astromind to the Applications folder.
+3. On first launch, macOS says it can't verify the developer. Open System Settings → Privacy & Security and click “Open Anyway”.
 
-Updates zeigt Astromind danach selbst an.
+After that, Astromind tells you about updates itself.
 
-## Eigene Kartendesigns
+## Your own map designs
 
-Im Ordner [`designs`](designs) liegen `.astron`-Dateien. Zieh eine davon auf die Karte in Astromind. Wie du eigene Formen baust, steht in der [Dokumentation](https://tjstea.github.io/astromind/docs.html#astron).
+The [`designs`](designs) folder holds `.astron` files. Drop one on the map in Astromind. The [docs](https://tjstea.github.io/astromind/docs.html#astron) explain how to build your own shapes.

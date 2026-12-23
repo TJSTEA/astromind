@@ -196,7 +196,7 @@
   }
   function updateMotion() {
     cancelAnimationFrame(frame);
-    motion.title = playing ? 'Animation pausieren' : 'Animation starten';
+    motion.title = playing ? 'Pause animation' : 'Start animation';
     motion.setAttribute('aria-label',motion.title);
     motion.querySelector('use').setAttribute('href', playing ? '#pause' : '#play');
     if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);

@@ -13,15 +13,15 @@
   async function check(file) {
     if (!file) return;
     try {
-      if (file.size > 64 * 1024) throw new Error('.astron-Datei ist zu groß (höchstens 64 KB).');
+      if (file.size > 64 * 1024) throw new Error('.astron file is too large (64 KB at most).');
       const d = astron.parse(await file.text());
       title.textContent = d.name;
-      text.textContent = `Die Datei ist in Ordnung${d.autor ? ` (von ${d.autor})` : ''}. Zieh sie in Astromind auf die Karte. Die Vorschau hier ist vereinfacht.`;
+      text.textContent = `Your file is fine${d.autor ? ` (by ${d.autor})` : ''}. Drop it on the map in Astromind. This preview is simplified.`;
       drop.classList.add('full');
       astronPreview(canvas, d, { zoom: d.form === 'frei' ? 1 : 0.82 });
     } catch (err) {
       drop.classList.remove('full');
-      title.textContent = 'Die Datei passt noch nicht';
+      title.textContent = "This file isn't right yet";
       text.textContent = err.message.replace(/^\.astron: /, '');
     }
   }

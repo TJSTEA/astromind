@@ -23,7 +23,7 @@ const toggle = document.querySelector('.toggle');
 function showMenu(open) {
   menu.classList.toggle('open',open);
   toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',open ? 'Menü schließen' : 'Menü öffnen');
+  toggle.setAttribute('aria-label',open ? 'Close menu' : 'Open menu');
   toggle.querySelector('use').setAttribute('href',open ? '#close' : '#menu');
 }
 toggle.addEventListener('click', () => showMenu(!menu.classList.contains('open')));

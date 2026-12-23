@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030408">
-  <meta name="description" content="Testversion von Astromind für Windows: Download, Installation und bekannte Lücken.">
+  <meta name="description" content="Test version of Astromind for Windows: download, installation and known gaps.">
   <meta name="robots" content="noindex">
-  <title>Windows-Testversion – Astromind</title>
+  <title>Windows test version – Astromind</title>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="style.css?v=25bd2bb5a6">
-  <script defer src="app.js?v=9b958083f3"></script>
+  <link rel="stylesheet" href="style.css?v=9e83f8cda7">
+  <script defer src="app.js?v=45ffdd1ad1"></script>
 </head>
 <body class="sub">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -29,64 +29,65 @@
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a19.7 19.7 0 0 0-4.9 1.5C.5 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.300.7-2 1l1.300 2.100a19.800 19.800 0 0 0 6-3c.500-5.200-.800-9.700-3.600-13.700ZM8 15.300c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Zm8 0c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
 
-  <a class="skip" href="#main">Zum Inhalt</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="glass">
     <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a>
-    <nav id="links" aria-label="Hauptmenü">
-      <a href="index.html">Übersicht</a>
+    <nav id="links" aria-label="Main menu">
+      <a href="index.html">Overview</a>
       <a href="index.html#features">Features</a>
       <a href="designs.html">Designs</a>
-      <a href="docs.html">Dokumentation</a>
-      <a href="index.html#sicherheit">Sicherheit</a>
+      <a href="docs.html">Docs</a>
+      <a href="index.html#sicherheit">Security</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
     <a class="button primary" href="index.html#download"><svg aria-hidden="true"><use href="#load"/></svg>Download</a>
-    <button class="toggle" aria-label="Menü öffnen" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    <button class="toggle" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
   </header>
 
   <div class="wrap doc">
-    <aside><nav class="toc" aria-label="Inhalt der Seite">
+    <aside><nav class="toc" aria-label="On this page">
       <a href="#download">Download</a>
-      <a href="#installieren">Installieren</a>
-      <a href="#luecken">Was noch fehlt</a>
+      <a href="#installieren">Install</a>
+      <a href="#luecken">What's missing</a>
     </nav></aside>
     <main id="main">
 <div class="doc-head">
-<h1>Astromind für Windows</h1>
-<p>Eine frühe Testversion für Windows 10 und 11 (64 Bit). Die wichtigsten Funktionen sind auf einem PC mit Windows 11 erprobt. Rechne trotzdem mit Fehlern.</p>
+<h1>Astromind for Windows</h1>
+<p>An early test version for Windows 10 and 11 (64-bit). The main features have been tried on a Windows 11 PC. Expect some bugs anyway.</p>
 </div>
 <section>
 <h2 id="download">Download</h2>
-<p><a class="button primary" href="https://github.com/TJSTEA/astromind/releases/download/v1.0.7/Astromind-Setup-1.0.7.exe"><svg aria-hidden="true"><use href="#load"/></svg>Testversion 1.0.7 laden (125 MB)</a></p>
-<p>Die Datei prüfst du in PowerShell mit <code>Get-FileHash Astromind-Setup-1.0.7.exe</code>. Das Ergebnis muss lauten: <code style="overflow-wrap:anywhere">E1BDB573A583912B94D81C095EADE9DDAAAF49AF9F2FFC3521C88612426FCBEF</code></p>
-<p class="note">Hast du noch Version 1.0.3? Installiere die neue Version darüber und entferne vorher kein zusätzliches Konto. Version 1.0.3 löscht dabei Dateien aus deinem echten Claude- oder Codex-Ordner. Seit Version 1.0.4 ist das behoben.</p>
+<p><a class="button primary" href="https://github.com/TJSTEA/astromind/releases/download/v1.0.8/Astromind-Setup-1.0.8.exe"><svg aria-hidden="true"><use href="#load"/></svg>Download test version 1.0.8 (125 MB)</a></p>
+<p>Check the file in PowerShell with <code>Get-FileHash Astromind-Setup-1.0.8.exe</code>. The result must be: <code style="overflow-wrap:anywhere">F32A96F5349A59BB3A21164E922F6888F9B3CC90AF155B8835034032896A907B</code></p>
+<p class="note">Still on version 1.0.3? Install the new version over it and don't remove an extra account first. Version 1.0.3 deletes files from your real Claude or Codex folder when you do. This is fixed since version 1.0.4.</p>
 </section>
 <section>
-<h2 id="installieren">Installieren</h2>
+<h2 id="installieren">Install</h2>
 <ol>
-<li><strong>Installer öffnen</strong>Windows warnt vor einer unbekannten App, weil Astromind kein gekauftes Zertifikat hat. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.</li>
-<li><strong>Laufwerk wählen</strong>Jeder Planet ist ein Laufwerk. Wähle eins aus oder nimm einen eigenen Ordner. Ist Astromind schon installiert, kannst du es hier auch umziehen oder deinstallieren.</li>
-<li><strong>Rechte wählen</strong>Beim ersten Start fragt Astromind, wie viel die KIs dürfen. Mit „Nur Projektordner“ ändert Claude nur Dateien und führt keine Befehle aus, weil Claude auf Windows keine Sandbox hat.</li>
-<li><strong>KIs verbinden</strong>Öffne Einstellungen → Konten. Astromind richtet Claude, Codex und Gemini ein und öffnet die Anmeldung im Browser.</li>
-<li><strong>Projekt öffnen</strong>Wähle einen Ordner und schreib deinen ersten Auftrag.</li>
+<li><strong>Open the installer</strong>Windows warns about an unknown app because Astromind has no paid certificate. Click “More info”, then “Run anyway”.</li>
+<li><strong>Pick a drive</strong>Every planet is a drive. Pick one or choose your own folder. If Astromind is already installed, you can also move or uninstall it here.</li>
+<li><strong>Choose permissions</strong>On first launch, Astromind asks how much the AIs are allowed to do. With “Project folder only”, Claude edits files but runs no commands, because Claude has no sandbox on Windows.</li>
+<li><strong>Connect your AIs</strong>Open Settings → Accounts. Astromind sets up Claude, Codex and Gemini and opens the sign-in in your browser.</li>
+<li><strong>Open a project</strong>Pick a folder and write your first task.</li>
 </ol>
 </section>
 <section>
-<h2 id="luecken">Was noch fehlt</h2>
+<h2 id="luecken">What's missing</h2>
 <ul>
-<li>Automatische Updates sind eingebaut, aber noch nicht erprobt. Kommt keins an, lädst du die neue Version hier.</li>
-<li>Codex ist auf Windows noch nicht getestet.</li>
-<li>PC steuern und Videos ansehen gibt es bisher nur auf dem Mac.</li>
-<li>Word-Dateien zeigt Astromind nicht selbst an. Sie öffnen sich in deinem Standardprogramm.</li>
-<li>Sicherungen vor einem Lauf legt Astromind nur für Projekte bis 150 MB an.</li>
+<li>Automatic updates are built in but not proven yet. If none arrives, download the new version here.</li>
+<li>Codex hasn't been tested on Windows yet.</li>
+<li>PC control and watching videos are Mac-only for now.</li>
+<li>Astromind doesn't show Word files itself. They open in your default app.</li>
+<li>Backups before a run are only made for projects up to 150 MB.</li>
 </ul>
 </section>
     </main>
   </div>
 
-  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Fußzeile"><a href="docs.html">Dokumentation</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">Alle Versionen</a></nav></footer>
+  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Footer"><a href="docs.html">Docs</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">All versions</a><a href="https://discord.gg/gtqsaEbrtp">Discord</a></nav></footer>
 </body>
 </html>

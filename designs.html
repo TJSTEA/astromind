@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030408">
-  <meta name="description" content="Fertige .astron-Designs für die 3D-Karte in Astromind laden und eigene prüfen.">
+  <meta name="description" content="Download ready-made .astron designs for the 3D map in Astromind and check your own.">
   <title>Designs – Astromind</title>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="style.css?v=25bd2bb5a6">
-  <script defer src="astron.js?v=0052df5f40"></script>
-  <script defer src="astron-form.js?v=bcfba37eea"></script>
+  <link rel="stylesheet" href="style.css?v=9e83f8cda7">
+  <script defer src="astron.js?v=ce475005e7"></script>
+  <script defer src="astron-form.js?v=118efc1512"></script>
   <script defer src="preview.js?v=a1b22745b6"></script>
-  <script defer src="designs.js?v=fa751658a5"></script>
-  <script defer src="app.js?v=9b958083f3"></script>
+  <script defer src="designs.js?v=68463fa470"></script>
+  <script defer src="app.js?v=45ffdd1ad1"></script>
 </head>
 <body class="sub">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,71 +32,72 @@
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a19.7 19.7 0 0 0-4.9 1.5C.5 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.300.7-2 1l1.300 2.100a19.800 19.800 0 0 0 6-3c.500-5.200-.800-9.700-3.600-13.700ZM8 15.300c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Zm8 0c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
 
-  <a class="skip" href="#main">Zum Inhalt</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="glass">
     <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a>
-    <nav id="links" aria-label="Hauptmenü">
-      <a href="index.html">Übersicht</a>
+    <nav id="links" aria-label="Main menu">
+      <a href="index.html">Overview</a>
       <a href="index.html#features">Features</a>
       <a href="designs.html" aria-current="page">Designs</a>
-      <a href="docs.html">Dokumentation</a>
-      <a href="index.html#sicherheit">Sicherheit</a>
+      <a href="docs.html">Docs</a>
+      <a href="index.html#sicherheit">Security</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
     <a class="button primary" href="index.html#download"><svg aria-hidden="true"><use href="#load"/></svg>Download</a>
-    <button class="toggle" aria-label="Menü öffnen" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    <button class="toggle" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
   </header>
 
   <main id="main" class="wrap designs">
     <section class="hero">
       <div class="hero-text">
         <h1>Designs</h1>
-        <p class="intro">Gib deiner Karte eine eigene Form. Lade eine <code>.astron</code>-Datei und zieh sie in Astromind auf die Karte.</p>
+        <p class="intro">Give your map its own shape. Download an <code>.astron</code> file and drop it on the map in Astromind.</p>
         <div class="pick">
           <h2>Tree of Time</h2>
-          <p>Der Baum wächst mit deinem Projekt: erst Wurzeln und Stamm, dann Äste, Laub und Blüten. Ein kleines Projekt ist ein junges Bäumchen. Erst mit rund 10 000 Dateien steht er in voller Größe da.</p>
-          <p class="need">Braucht Astromind 1.0.2 oder neuer.</p>
-          <div class="actions"><a class="button primary" href="designs/Tree%20of%20Time.astron" download><svg aria-hidden="true"><use href="#load"/></svg>Tree of Time laden</a><button class="button glass" id="again" type="button">Neu wachsen lassen</button></div>
+          <p>The tree grows with your project: first roots and trunk, then branches, leaves and blossoms. A small project is a young sapling. It takes around 10,000 files to reach its full size.</p>
+          <p class="need">Requires Astromind 1.0.2 or later.</p>
+          <div class="actions"><a class="button primary" href="designs/Tree%20of%20Time.astron" download><svg aria-hidden="true"><use href="#load"/></svg>Download Tree of Time</a><button class="button glass" id="again" type="button">Grow again</button></div>
         </div>
       </div>
-      <div class="stage"><img src="assets/tree-of-time.webp" width="1400" height="1000" alt="Leuchtender Baum mit goldenem Stamm, weiter blau-violetter Krone, rosa Blüten und breiten Wurzeln"><canvas id="stage" aria-hidden="true"></canvas></div>
+      <div class="stage"><img src="assets/tree-of-time.webp" width="1400" height="1000" alt="Glowing tree with a golden trunk, a wide blue-violet crown, pink blossoms and broad roots"><canvas id="stage" aria-hidden="true"></canvas></div>
     </section>
     <section aria-labelledby="official">
       <h2 id="official">Official</h2>
-      <p>Von Astromind gebaut und geprüft.</p>
+      <p>Built and checked by Astromind.</p>
       <ul class="shelf">
-        <li><a class="glass" href="designs/Tree%20of%20Time.astron" download aria-label="Tree of Time laden"><img src="assets/tree-of-time.webp" alt="" width="1400" height="1000">
-          <span class="row"><strong>Tree of Time</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Freie Form</small><p>Ein leuchtender Baum, der mit jedem Eintrag größer und dichter wird.</p></a></li>
-        <li><a class="glass" href="designs/Gehirn.astron" download aria-label="Gehirn laden"><img src="assets/gehirn.webp" alt="" width="900" height="720">
-          <span class="row"><strong>Gehirn</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Freie Form</small><p>Nervenbahnen wachsen Schritt für Schritt, danach laufen Impulse hindurch.</p></a></li>
-        <li><a class="glass" href="designs/Saturnring.astron" download aria-label="Saturnring laden"><img src="assets/saturnring.webp" alt="" width="640" height="512">
-          <span class="row"><strong>Saturnring</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Galaxie</small><p>Klare Ringe um einen hellen Kern.</p></a></li>
-        <li><a class="glass" href="designs/Tiefseenebel.astron" download aria-label="Tiefseenebel laden"><img src="assets/tiefseenebel.webp" alt="" width="640" height="512">
-          <span class="row"><strong>Tiefseenebel</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Galaxie</small><p>Zwei weite Arme in dichtem, türkisem Nebel.</p></a></li>
-        <li><a class="glass" href="designs/Feuerrad.astron" download aria-label="Feuerrad laden"><img src="assets/feuerrad.webp" alt="" width="640" height="512">
-          <span class="row"><strong>Feuerrad</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Galaxie</small><p>Sechs scharfe Arme, schnell und heiß.</p></a></li>
-        <li><a class="glass" href="designs/Magnetar.astron" download aria-label="Magnetar laden"><img src="assets/magnetar.webp" alt="" width="640" height="512">
-          <span class="row"><strong>Magnetar</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Schwarzes Loch</small><p>Schmal, hell und mit starkem Sog.</p></a></li>
+        <li><a class="glass" href="designs/Tree%20of%20Time.astron" download aria-label="Download Tree of Time"><img src="assets/tree-of-time.webp" alt="" width="1400" height="1000">
+          <span class="row"><strong>Tree of Time</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Free form</small><p>A glowing tree that gets bigger and denser with every entry.</p></a></li>
+        <li><a class="glass" href="designs/Brain.astron" download aria-label="Download Brain"><img src="assets/gehirn.webp" alt="" width="900" height="720">
+          <span class="row"><strong>Brain</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Free form</small><p>Nerve paths grow step by step, then impulses run through them.</p></a></li>
+        <li><a class="glass" href="designs/Saturn%20Ring.astron" download aria-label="Download Saturn Ring"><img src="assets/saturnring.webp" alt="" width="640" height="512">
+          <span class="row"><strong>Saturn Ring</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Galaxy</small><p>Clear rings around a bright core.</p></a></li>
+        <li><a class="glass" href="designs/Deep%20Sea%20Nebula.astron" download aria-label="Download Deep Sea Nebula"><img src="assets/tiefseenebel.webp" alt="" width="640" height="512">
+          <span class="row"><strong>Deep Sea Nebula</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Galaxy</small><p>Two wide arms in dense turquoise mist.</p></a></li>
+        <li><a class="glass" href="designs/Pinwheel.astron" download aria-label="Download Pinwheel"><img src="assets/feuerrad.webp" alt="" width="640" height="512">
+          <span class="row"><strong>Pinwheel</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Galaxy</small><p>Six sharp arms, fast and hot.</p></a></li>
+        <li><a class="glass" href="designs/Magnetar.astron" download aria-label="Download Magnetar"><img src="assets/magnetar.webp" alt="" width="640" height="512">
+          <span class="row"><strong>Magnetar</strong><svg aria-hidden="true"><use href="#load"/></svg></span><small>Black hole</small><p>Narrow, bright and with a strong pull.</p></a></li>
       </ul>
     </section>
     <section aria-labelledby="community">
       <h2 id="community">Community</h2>
-      <p>Hier erscheinen bald eure Designs. Einreichen geht noch nicht, aber du kannst deine Datei schon prüfen und ansehen.</p>
+      <p>Your designs will show up here soon. You can't submit them yet, but you can already check and preview your file.</p>
       <div class="drop" id="drop">
         <canvas id="preview" aria-hidden="true"></canvas>
         <div class="drop-text">
-          <h3 id="dropTitle">Zieh deine .astron-Datei hierher</h3>
-          <p id="dropText" role="status">Sie bleibt in deinem Browser und wird nicht hochgeladen.</p>
-          <div class="actions"><label class="button primary">Datei wählen<input type="file" id="file" accept=".astron,.json"></label><a class="button glass" href="docs.html#astron">Anleitung zum Bauen</a></div>
+          <h3 id="dropTitle">Drop your .astron file here</h3>
+          <p id="dropText" role="status">It stays in your browser and is never uploaded.</p>
+          <div class="actions"><label class="button primary">Choose file<input type="file" id="file" accept=".astron,.json"></label><a class="button glass" href="docs.html#astron">How to build one</a></div>
         </div>
       </div>
     </section>
   </main>
 
 
-  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Fußzeile"><a href="docs.html">Dokumentation</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">Alle Versionen</a></nav></footer>
+  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Footer"><a href="docs.html">Docs</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">All versions</a><a href="https://discord.gg/gtqsaEbrtp">Discord</a></nav></footer>
 </body>
 </html>

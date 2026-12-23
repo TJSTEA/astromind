@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#030408">
-  <meta name="description" content="Astromind für macOS bringt Claude, Codex und Gemini in einem Projektordner zusammen. Plane Aufgaben, teile Wissen und verfolge die Arbeit deines KI-Teams.">
-  <meta property="og:title" content="Astromind – Dein KI-Team für macOS">
-  <meta property="og:description" content="Claude, Codex und Gemini arbeiten gemeinsam in deinem Projektordner.">
+  <meta name="description" content="Astromind for macOS brings Claude, Codex and Gemini together in one project folder. Plan tasks, share knowledge and follow what your AI team is doing.">
+  <meta property="og:title" content="Astromind – Your AI team for macOS">
+  <meta property="og:description" content="Claude, Codex and Gemini work together in your project folder.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/karte.webp">
-  <title>Astromind – Dein KI-Team für macOS</title>
+  <title>Astromind – Your AI team for macOS</title>
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" href="assets/horizon.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=25bd2bb5a6">
-  <script defer src="cosmos.js?v=b1899e96f7"></script>
-  <script defer src="app.js?v=9b958083f3"></script>
+  <link rel="stylesheet" href="style.css?v=9e83f8cda7">
+  <script defer src="cosmos.js?v=8d5616cc81"></script>
+  <script defer src="app.js?v=45ffdd1ad1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,26 +34,27 @@
     <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.2a18.3 18.3 0 0 0-5.6 0l-.6-1.2a19.7 19.7 0 0 0-4.9 1.5C.5 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.300.7-2 1l1.300 2.100a19.800 19.800 0 0 0 6-3c.500-5.200-.800-9.700-3.600-13.700ZM8 15.300c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Zm8 0c-1.200 0-2.200-1.100-2.200-2.400s1-2.400 2.200-2.400 2.200 1.100 2.200 2.400-1 2.400-2.200 2.400Z"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
 
-  <a class="skip" href="#main">Zum Inhalt</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="glass">
     <a class="brand" href="#start"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a>
-    <nav id="links" aria-label="Hauptmenü">
-      <a href="#start" aria-current="location">Übersicht</a>
+    <nav id="links" aria-label="Main menu">
+      <a href="#start" aria-current="location">Overview</a>
       <a href="#features">Features</a>
       <a href="designs.html">Designs</a>
-      <a href="docs.html">Dokumentation</a>
-      <a href="#sicherheit">Sicherheit</a>
+      <a href="docs.html">Docs</a>
+      <a href="#sicherheit">Security</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="button primary" href="#download"><svg aria-hidden="true"><use href="#load"/></svg>Download</a>
-    <button class="toggle" aria-label="Menü öffnen" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    <button class="toggle" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
   </header>
 
   <main id="main">
-    <section id="start" aria-label="Übersicht">
+    <section id="start" aria-label="Overview">
       <div class="space" data-form="hole" aria-hidden="true">
         <div class="sky">
           <div class="object">
@@ -65,197 +66,204 @@
       </div>
       <div class="hero-copy">
         <span class="version glass"><i></i>Astromind <b data-version>1.0.2</b> <span>·</span> macOS</span>
-        <h1>Ein Projekt.<br><span>Ein KI-Team.</span></h1>
-        <p>Claude, Codex und Gemini arbeiten gemeinsam in deinem Projektordner. Astromind plant die Schritte und verteilt die Aufgaben.</p>
+        <h1>One project.<br><span>One AI team.</span></h1>
+        <p>Claude, Codex and Gemini work together in your project folder. Astromind plans the steps and hands out the tasks.</p>
         <div class="actions">
-          <a class="button primary" href="#download"><svg aria-hidden="true"><use href="#apple"/></svg>Für macOS laden</a>
-          <button class="button glass" id="tour" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke-width="1"/></svg>So funktioniert’s</button>
+          <a class="button primary" href="#download"><svg aria-hidden="true"><use href="#apple"/></svg>Download for macOS</a>
+          <button class="button glass" id="tour" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke-width="1"/></svg>How it works</button>
         </div>
-        <ul class="providers" aria-label="Unterstützte KIs">
+        <ul class="providers" aria-label="Supported AIs">
           <li><img src="assets/claude.svg" alt="">Claude</li>
           <li><img src="assets/codex.svg" alt="">Codex</li>
           <li><img src="assets/gemini.svg" alt="">Gemini</li>
         </ul>
       </div>
 
-      <div class="dock glass" role="group" aria-label="Kosmos anpassen">
+      <div class="dock glass" role="group" aria-label="Customize the cosmos">
         <label class="form-select">
           <svg aria-hidden="true"><use href="#orbit"/></svg>
-          <select aria-label="Himmelskörper">
-            <option value="hole">Schwarzes Loch</option>
-            <option value="galaxy">Galaxie</option>
+          <select aria-label="Celestial body">
+            <option value="hole">Black hole</option>
+            <option value="galaxy">Galaxy</option>
           </select>
           <svg aria-hidden="true"><use href="#chevron"/></svg>
         </label>
-        <div class="swatches" role="group" aria-label="Farbschema">
+        <div class="swatches" role="group" aria-label="Color scheme">
           <button aria-pressed="false" aria-label="Mono" data-theme="mono"></button>
-          <button aria-pressed="false" aria-label="Glut" data-theme="glut"></button>
-          <button aria-pressed="true" aria-label="Eis" data-theme="eis"></button>
+          <button aria-pressed="false" aria-label="Ember" data-theme="glut"></button>
+          <button aria-pressed="true" aria-label="Ice" data-theme="eis"></button>
           <button aria-pressed="false" aria-label="Nebula" data-theme="nebula"></button>
           <button aria-pressed="false" aria-label="Aurora" data-theme="aurora"></button>
         </div>
-        <button id="motion" aria-label="Animation pausieren"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <button id="motion" aria-label="Pause animation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
       </div>
-      <a class="down" href="#features" aria-label="Features entdecken"><svg aria-hidden="true"><use href="#chevron"/></svg></a>
+      <a class="down" href="#features" aria-label="Explore features"><svg aria-hidden="true"><use href="#chevron"/></svg></a>
     </section>
 
-    <section class="wrap app" aria-label="Die App">
-      <figure class="glass"><img src="assets/chat.webp" width="1600" height="1029" alt="Team-Chat: Astro verteilt einen Auftrag an Gemini, Codex und Claude, darunter ihre Ergebnisse" loading="lazy"></figure>
-      <p>Ein Auftrag, drei Ergebnisse, ein Verlauf. Astro plant, das Team arbeitet, und du siehst jeden Schritt.</p>
+    <section class="wrap app" aria-label="The app">
+      <figure class="glass"><img src="assets/chat.webp" width="1600" height="1029" alt="Team chat: Astro assigns a task to Gemini, Codex and Claude, with their results below" loading="lazy"></figure>
+      <p>One task, three results, one history. Astro plans, the team works, and you see every step.</p>
     </section>
 
     <section class="wrap" id="features">
       <div class="kicker">Features</div>
-      <h2>So arbeitet dein Team.</h2>
+      <h2>How your team works.</h2>
       <div class="cards">
         <article class="glass">
           <div class="visual team" aria-hidden="true">
             <img src="assets/claude.svg" alt=""><img src="assets/codex.svg" alt=""><img src="assets/gemini.svg" alt="">
           </div>
-          <h3>Ein gemeinsamer Chat</h3>
-          <p>Du gibst einen Auftrag. Die KIs arbeiten parallel und reichen Aufgaben per <code>@Name</code> weiter.</p>
+          <h3>One shared chat</h3>
+          <p>You give a task. The AIs work in parallel and pass work on with <code>@Name</code>.</p>
         </article>
         <article class="glass">
           <div class="visual folder" aria-hidden="true"><span>.astromind/</span></div>
-          <h3>Projektgedächtnis</h3>
-          <p>Alle lesen dieselbe Projektbeschreibung und den bisherigen Verlauf. Beides liegt lokal in deinem Ordner.</p>
+          <h3>Project memory</h3>
+          <p>Everyone reads the same project description and history. Both stay in your local folder.</p>
         </article>
         <article class="glass">
           <div class="visual review" aria-hidden="true"><svg aria-hidden="true"><use href="#check"/></svg></div>
-          <h3>Zweite Meinung</h3>
-          <p>Auf Wunsch prüft eine zweite KI das Ergebnis. Bei Fehlern bekommt die erste KI den Auftrag zur Korrektur.</p>
+          <h3>Second opinion</h3>
+          <p>If you like, a second AI reviews the result. If it finds mistakes, the first one gets to fix them.</p>
         </article>
         <article class="glass">
           <div class="visual map" aria-hidden="true"></div>
-          <h3>3D-Wissenskarte</h3>
-          <p>Jeder Eintrag wird zum Stern. Die Notizen dahinter sind normale Obsidian-Dateien, samt Verlinkungen und Canvas.</p>
+          <h3>3D knowledge map</h3>
+          <p>Every entry becomes a star. The notes behind them are plain Obsidian files, including links and Canvas.</p>
         </article>
         <article class="glass">
-          <div class="visual usage" aria-hidden="true"><span>5 Stunden</span><span>Woche</span></div>
-          <h3>Deine Abos und Limits</h3>
-          <p>Ringe zeigen, wie viel noch übrig ist. Erreichst du ein Limit, kann ein anderes Konto oder Teammitglied übernehmen.</p>
+          <div class="visual usage" aria-hidden="true"><span>5 hours</span><span>Week</span></div>
+          <h3>Your plans and limits</h3>
+          <p>Rings show how much is left. If you hit a limit, another account or teammate can take over.</p>
         </article>
         <article class="glass">
           <div class="visual git" aria-hidden="true"><svg viewBox="0 0 100 48"><path d="M10 38h80M26 38C45 38 40 10 54 10h24"/><circle cx="10" cy="38" r="5"/><circle cx="90" cy="38" r="5"/><circle cx="77" cy="10" r="5"/></svg></div>
-          <h3>Rechte und Dateien</h3>
-          <p>Lege Zugriffsrechte pro KI fest. Sammle Medien in der Bibliothek und gleiche dein Projekt direkt mit GitHub ab.</p>
+          <h3>Permissions and files</h3>
+          <p>Set access rights for each AI. Collect media in the library and sync your project straight to GitHub.</p>
         </article>
         <article class="glass">
-          <div class="visual keys" aria-hidden="true"><kbd>/video</kbd><kbd>/pruefen</kbd><kbd>/merken</kbd></div>
-          <h3>Befehle mit Vorschau</h3>
-          <p>Tippe <code>/</code> und sieh sofort, was Astro und deine installierten Skills können.</p>
+          <div class="visual keys" aria-hidden="true"><kbd>/video</kbd><kbd>/check</kbd><kbd>/remember</kbd></div>
+          <h3>Commands with preview</h3>
+          <p>Type <code>/</code> to see what Astro and your installed skills can do.</p>
         </article>
         <article class="glass">
           <div class="visual film" aria-hidden="true"><svg><use href="#play"/></svg><i></i></div>
-          <h3>Videos verstehen</h3>
-          <p>Gib den KIs einen YouTube-Link. Sie lesen das Transkript, sehen Standbilder und merken sich Referenzen in deinen Notizen.</p>
+          <h3>Understands videos</h3>
+          <p>Give the AIs a YouTube link. They read the transcript, look at still frames and save references in your notes.</p>
         </article>
         <article class="glass">
           <div class="visual solo" aria-hidden="true"><img src="assets/claude.svg" alt=""></div>
-          <h3>Einzelgespräche</h3>
-          <p>Chatte mit einer KI allein, in einem eigenen Ordner und mit eigenem Modell. Ohne Team und ohne Planung.</p>
+          <h3>One-on-one chats</h3>
+          <p>Chat with a single AI, in its own folder and with its own model. No team, no planning.</p>
         </article>
       </div>
     </section>
 
     <section class="wrap" id="designs">
       <div class="kicker">Designs</div>
-      <h2>Dein Himmel, deine Form.</h2>
-      <p class="lead">Schwarzes Loch und Galaxie sind eingebaut. Weitere Designs lädst du als <code>.astron</code>-Datei und ziehst sie auf die Karte.</p>
-      <figure class="glass wide"><img src="assets/karte.webp" width="1600" height="1029" alt="Karte eines Projekts als schwarzes Loch mit Bereichen, Suche und Zeitstrahl" loading="lazy"></figure>
+      <h2>Your sky, your shape.</h2>
+      <p class="lead">Black hole and galaxy are built in. Download more designs as an <code>.astron</code> file and drop them on the map.</p>
+      <figure class="glass wide"><img src="assets/karte.webp" width="1600" height="1029" alt="Map of a project as a black hole with areas, search and timeline" loading="lazy"></figure>
       <div class="gallery">
-        <a class="glass" href="designs/Saturnring.astron" download><img src="assets/saturnring.webp" alt="" loading="lazy"><span><strong>Saturnring</strong><svg aria-label="laden"><use href="#load"/></svg></span></a>
-        <a class="glass" href="designs/Tiefseenebel.astron" download><img src="assets/tiefseenebel.webp" alt="" loading="lazy"><span><strong>Tiefseenebel</strong><svg aria-label="laden"><use href="#load"/></svg></span></a>
-        <a class="glass" href="designs/Feuerrad.astron" download><img src="assets/feuerrad.webp" alt="" loading="lazy"><span><strong>Feuerrad</strong><svg aria-label="laden"><use href="#load"/></svg></span></a>
-        <a class="glass" href="designs/Magnetar.astron" download><img src="assets/magnetar.webp" alt="" loading="lazy"><span><strong>Magnetar</strong><svg aria-label="laden"><use href="#load"/></svg></span></a>
+        <a class="glass" href="designs/Saturn%20Ring.astron" download><img src="assets/saturnring.webp" alt="" loading="lazy"><span><strong>Saturn Ring</strong><svg aria-label="download"><use href="#load"/></svg></span></a>
+        <a class="glass" href="designs/Deep%20Sea%20Nebula.astron" download><img src="assets/tiefseenebel.webp" alt="" loading="lazy"><span><strong>Deep Sea Nebula</strong><svg aria-label="download"><use href="#load"/></svg></span></a>
+        <a class="glass" href="designs/Pinwheel.astron" download><img src="assets/feuerrad.webp" alt="" loading="lazy"><span><strong>Pinwheel</strong><svg aria-label="download"><use href="#load"/></svg></span></a>
+        <a class="glass" href="designs/Magnetar.astron" download><img src="assets/magnetar.webp" alt="" loading="lazy"><span><strong>Magnetar</strong><svg aria-label="download"><use href="#load"/></svg></span></a>
       </div>
-      <div class="more"><a class="button primary" href="designs.html">Alle Designs ansehen</a><a class="button glass" href="docs.html#astron">Eigenes Design bauen</a></div>
+      <div class="more"><a class="button primary" href="designs.html">See all designs</a><a class="button glass" href="docs.html#astron">Build your own</a></div>
     </section>
 
     <section class="wrap" id="sicherheit">
-      <div class="kicker">Sicherheit</div>
-      <h2>Du behältst die Kontrolle.</h2>
+      <div class="kicker">Security</div>
+      <h2>You stay in control.</h2>
       <dl class="facts">
-        <div><dt>Alles bleibt auf deinem Mac</dt><dd>Astromind hat keinen eigenen Server und sammelt keine Daten. Aufträge gehen direkt an den Anbieter, den du verbunden hast.</dd></div>
-        <div><dt>Stand vor jedem Team-Lauf</dt><dd>Bevor das Team loslegt, sichert Astromind den Projektordner. Die letzten acht Stände findest du mit <code>/sicherungen</code>.</dd></div>
-        <div><dt>Begrenzte Rechte</dt><dd>Claude und Codex arbeiten standardmäßig nur im Projektordner. Gemini lässt sich nicht zuverlässig einschränken, das steht auch so in der App.</dd></div>
-        <div><dt>Mac steuern nur auf Wunsch</dt><dd>KIs bedienen andere Apps erst, wenn du es einschaltest und macOS es erlaubt. Terminal, Finder und Passwort-Apps bleiben gesperrt.</dd></div>
-        <div><dt>Schlüssel im Schlüsselbund</dt><dd>API-Schlüssel werden über den macOS-Schlüsselbund verschlüsselt und nie synchronisiert.</dd></div>
-        <div><dt>Unterschriebene Updates</dt><dd>Jede neue Version wird vor dem Einspielen auf Unterschrift und Prüfsumme kontrolliert. Installiert wird erst, wenn du zustimmst.</dd></div>
+        <div><dt>Everything stays on your Mac</dt><dd>Astromind has no server of its own and collects no data. Tasks go straight to the provider you connected.</dd></div>
+        <div><dt>A snapshot before every team run</dt><dd>Before the team starts, Astromind backs up the project folder. Find the last eight snapshots with <code>/backups</code>.</dd></div>
+        <div><dt>Limited permissions</dt><dd>By default, Claude and Codex only work inside the project folder. Gemini can't be restricted reliably, and the app tells you so.</dd></div>
+        <div><dt>Mac control only if you want it</dt><dd>AIs only operate other apps after you turn it on and macOS allows it. Terminal, Finder and password apps stay off limits.</dd></div>
+        <div><dt>Keys in the Keychain</dt><dd>API keys are encrypted with the macOS Keychain and never synced.</dd></div>
+        <div><dt>Signed updates</dt><dd>Every new version is checked for its signature and checksum before it's applied. Nothing installs until you agree.</dd></div>
       </dl>
+    </section>
+
+    <section class="wrap discord" id="community">
+      <div class="glass">
+        <div><h2>Come hang out.</h2><p>Get help, show what you built and vote on what comes next. New versions are announced there first.</p></div>
+        <a class="button primary" href="https://discord.gg/gtqsaEbrtp"><svg aria-hidden="true"><use href="#discord"/></svg>Join the Discord</a>
+      </div>
     </section>
 
     <section id="faq" class="wrap">
       <div class="kicker">FAQ</div>
-      <h2>Häufige Fragen</h2>
+      <h2>Frequently asked questions</h2>
       <details>
-        <summary>Brauche ich alle drei KI-Abos?</summary>
-        <p>Nein. Du kannst mit einem Anbieter starten. Verbinde dazu dein eigenes Konto über Claude Code, Codex oder Antigravity für Gemini. Die Kosten und Nutzungslimits hängen von deinem Anbieter ab.</p>
+        <summary>Do I need all three AI plans?</summary>
+        <p>No. You can start with one provider. Connect your own account through Claude Code, Codex, or Antigravity for Gemini. Costs and usage limits depend on your provider.</p>
       </details>
       <details>
-        <summary>Wo liegen meine Projektdaten?</summary>
-        <p>Astromind speichert die Beschreibung und den Verlauf im Unterordner <code>.astromind/</code>. Für die Bearbeitung erhalten die beteiligten KI-Dienste deinen Auftrag und den zugehörigen Projektkontext.</p>
+        <summary>Where is my project data stored?</summary>
+        <p>Astromind stores the description and history in the <code>.astromind/</code> subfolder. To do the work, the AI services involved receive your task and the project context it needs.</p>
       </details>
       <details>
-        <summary>Was dürfen die KIs ändern?</summary>
-        <p>Standardmäßig arbeiten Claude und Codex mit eingeschränkten Rechten im Projektordner. Du kannst die Rechte für jedes Teammitglied einzeln ändern und bei Bedarf vollen Zugriff gewähren.</p>
+        <summary>What can the AIs change?</summary>
+        <p>By default, Claude and Codex work with limited permissions inside the project folder. You can change permissions for each teammate and grant full access if you need to.</p>
       </details>
       <details>
-        <summary>Wie arbeite ich mit GitHub?</summary>
-        <p>Verbinde dein GitHub-Konto, um ein Repository zu klonen, Änderungen zu prüfen und hochzuladen. In Version 1.0 geht das über das kostenlose Programm GitHub CLI, das du einmal installierst und anmeldest. Einstellungen kannst du über einen privaten Gist synchronisieren.</p>
+        <summary>How do I work with GitHub?</summary>
+        <p>Connect your GitHub account to clone a repository, review changes and push them. You can sync your settings through a private Gist.</p>
       </details>
       <details>
-        <summary>Was kostet Astromind?</summary>
-        <p>Astromind selbst ist kostenlos. Du nutzt deine bestehenden Abos bei den KI-Anbietern oder eigene API-Schlüssel, zum Beispiel von OpenAI, Groq, Mistral, DeepSeek oder einem Modell auf deinem Mac. <a class="in" href="docs.html#api">So richtest du sie ein</a>.</p>
+        <summary>What does Astromind cost?</summary>
+        <p>Astromind itself is free. You use the AI plans you already have, or your own API keys, for example from OpenAI, Groq, Mistral, DeepSeek or a model running on your Mac. <a class="in" href="docs.html#api">Here's how to set them up</a>.</p>
       </details>
       <details>
-        <summary>Wie bekomme ich Updates?</summary>
-        <p>Astromind sucht beim Start nach neuen Versionen und zeigt oben eine Leiste. Ein Klick lädt das Update, prüft es und startet die App neu.</p>
+        <summary>How do I get updates?</summary>
+        <p>Astromind looks for new versions at launch and shows a bar at the top. One click downloads the update, checks it and restarts the app.</p>
       </details>
     </section>
 
     <section class="wrap" id="download">
       <div class="kicker">Download</div>
-      <h2>Astromind für deinen Mac</h2>
-      <p>Du brauchst macOS 13 oder neuer und ein Konto bei mindestens einem der unterstützten KI-Anbieter.</p>
+      <h2>Astromind for your Mac</h2>
+      <p>You need macOS 13 or later and an account with at least one of the supported AI providers.</p>
       <div class="downloads glass">
         <div class="platform">
           <svg aria-hidden="true"><use href="#apple"/></svg>
-          <div><h3>Mac mit Apple-Chip</h3><span data-info="arm64">M1 oder neuer</span></div>
-          <a class="button primary" data-arch="arm64" href="https://github.com/TJSTEA/astromind/releases/latest"><svg aria-hidden="true"><use href="#load"/></svg>Laden</a>
+          <div><h3>Mac with Apple chip</h3><span data-info="arm64">M1 or later</span></div>
+          <a class="button primary" data-arch="arm64" href="https://github.com/TJSTEA/astromind/releases/latest"><svg aria-hidden="true"><use href="#load"/></svg>Download</a>
         </div>
         <div class="platform">
           <svg aria-hidden="true"><use href="#apple"/></svg>
-          <div><h3>Mac mit Intel-Prozessor</h3><span data-info="x64">Baujahr 2020 und älter</span></div>
-          <a class="button glass" data-arch="x64" href="https://github.com/TJSTEA/astromind/releases/latest"><svg aria-hidden="true"><use href="#load"/></svg>Laden</a>
+          <div><h3>Mac with Intel processor</h3><span data-info="x64">2020 and earlier</span></div>
+          <a class="button glass" data-arch="x64" href="https://github.com/TJSTEA/astromind/releases/latest"><svg aria-hidden="true"><use href="#load"/></svg>Download</a>
         </div>
       </div>
-      <p class="hint">Unsicher? Klicke oben links auf den Apfel und dann auf „Über diesen Mac“.</p>
+      <p class="hint">Not sure? Click the Apple logo in the top left corner, then “About This Mac”.</p>
 
       <div class="install">
-        <h3>So installierst du Astromind</h3>
+        <h3>How to install Astromind</h3>
         <ol>
-          <li><strong>In den Programme-Ordner ziehen</strong><p>Öffne die geladene Datei und zieh Astromind auf „Programme“.</p></li>
-          <li><strong>Einmal erlauben</strong><p>Astromind ist nicht bei Apple registriert. Beim ersten Start meldet macOS deshalb, dass es den Entwickler nicht prüfen kann. Schließe die Meldung und öffne Systemeinstellungen → Datenschutz &amp; Sicherheit. Klicke unten auf „Dennoch öffnen“.</p></li>
-          <li><strong>KI verbinden</strong><p>Klicke unten links auf dein Konto, dann auf Einstellungen → Konten. Astromind installiert die Programme der Anbieter und öffnet die Anmeldung.</p></li>
+          <li><strong>Drag it to Applications</strong><p>Open the downloaded file and drag Astromind onto “Applications”.</p></li>
+          <li><strong>Allow it once</strong><p>Astromind isn't registered with Apple, so on first launch macOS says it can't verify the developer. Close the message and open System Settings → Privacy &amp; Security. Click “Open Anyway” at the bottom.</p></li>
+          <li><strong>Connect an AI</strong><p>Click your account in the bottom left corner, then Settings → Accounts. Astromind installs the providers' tools and opens the sign-in.</p></li>
         </ol>
       </div>
-      <div class="news" id="neues" hidden><h3>Neu in Version <span data-version></span></h3><p></p></div>
+      <div class="news" id="neues" hidden><h3>New in version <span data-version></span></h3><p></p></div>
     </section>
   </main>
 
-  <footer class="wrap"><a class="brand" href="#start"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Fußzeile"><a href="docs.html">Dokumentation</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">Alle Versionen</a><a href="#start">Nach oben</a></nav></footer>
+  <footer class="wrap"><a class="brand" href="#start"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Footer"><a href="docs.html">Docs</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">All versions</a><a href="https://discord.gg/gtqsaEbrtp">Discord</a><a href="#start">Back to top</a></nav></footer>
 
   <dialog aria-labelledby="example" class="glass">
-    <button class="dismiss" aria-label="Schließen"><svg aria-hidden="true"><use href="#close"/></svg></button>
-    <div class="kicker">Beispielprojekt</div>
-    <h2 id="example">Eine Foto-Website bauen</h2>
+    <button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="kicker">Example project</div>
+    <h2 id="example">Build a photo website</h2>
     <ol>
-      <li><strong>Projektordner öffnen</strong><p>Wähle den Ordner mit deinen Fotos oder klone ein GitHub-Repository.</p></li>
-      <li><strong>Auftrag im Chat geben</strong><p>„Baue eine Galerie für meine Reisefotos. Sortiere sie nach Ländern und ergänze kurze Bildtexte.“</p></li>
-      <li><strong>Ergebnisse prüfen</strong><p>Verfolge die Schritte im Chat. Öffne die fertige Seite im Projektordner oder wähle einen Stern auf der Karte, um den zugehörigen Auftrag zu lesen.</p></li>
+      <li><strong>Open a project folder</strong><p>Pick the folder with your photos or clone a GitHub repository.</p></li>
+      <li><strong>Give a task in the chat</strong><p>“Build a gallery for my travel photos. Sort them by country and add short captions.”</p></li>
+      <li><strong>Check the results</strong><p>Follow the steps in the chat. Open the finished page in the project folder, or pick a star on the map to read the task behind it.</p></li>
     </ol>
-    <a href="#download" class="button primary">Zum Download <svg aria-hidden="true"><use href="#load"/></svg></a>
+    <a href="#download" class="button primary">Go to download <svg aria-hidden="true"><use href="#load"/></svg></a>
   </dialog>
 </body>
 </html>

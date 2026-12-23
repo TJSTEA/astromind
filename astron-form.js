@@ -17,17 +17,17 @@
   // Text → { run(vars), nodes }. vars ist ein Array; names legt fest, welcher Name an welcher Stelle steht.
   function compile(src, names) {
     const text = String(src);
-    if (text.length > 600) throw new Error('.astron: Eine Formel ist zu lang (höchstens 600 Zeichen).');
+    if (text.length > 600) throw new Error('.astron: a formula is too long (600 characters at most).');
     const tok = text.match(/\d+\.?\d*|\.\d+|[a-zA-Z_]\w*|[-+*/%^(),<>]|\S/g) || [];
     let p = 0, nodes = 0;
-    const fail = why => { throw new Error(`.astron: Formel „${text.slice(0, 60)}“ – ${why}.`); };
-    const need = c => { if (tok[p++] !== c) fail(`„${c}“ fehlt`); };
-    const node = f => { if (++nodes > MAX_NODES) fail('zu viele Rechenschritte'); return f; };
+    const fail = why => { throw new Error(`.astron: formula “${text.slice(0, 60)}” – ${why}.`); };
+    const need = c => { if (tok[p++] !== c) fail(`“${c}” is missing`); };
+    const node = f => { if (++nodes > MAX_NODES) fail('too many calculation steps'); return f; };
     const level = (next, ops) => depth => { let a = next(depth); while (Object.hasOwn(ops, tok[p] ?? '')) { const f = ops[tok[p++]], l = a, r = next(depth); a = node(v => f(l(v), r(v))); } return a; };
     function atom(depth) {
-      if (depth > 40) fail('zu tief verschachtelt');
+      if (depth > 40) fail('nested too deeply');
       const t = tok[p++];
-      if (t === undefined) fail('unvollständig');
+      if (t === undefined) fail('incomplete');
       if (/^[\d.]/.test(t)) { const n = Number(t); return node(() => n); }
       if (t === '-') { const a = power(depth + 1); return node(v => -a(v)); }
       if (t === '(') { const a = compare(depth + 1); need(')'); return a; }
@@ -37,13 +37,13 @@
         while (tok[p] === ',') { p++; args.push(compare(depth + 1)); }
         need(')');
         const [lo, hi] = [ARITY[t] ?? 1].flat().concat(ARITY[t] ?? 1).slice(0, 2), f = FN.get(t);
-        if (args.length < lo || args.length > hi) fail(`„${t}“ braucht ${lo === hi ? lo : `${lo} bis ${hi}`} Werte`);
+        if (args.length < lo || args.length > hi) fail(`“${t}” needs ${lo === hi ? lo : `${lo} bis ${hi}`} values`);
         const [a, b, c] = args;
         return node(!b ? v => f(a(v)) : !c ? v => f(a(v), b(v)) : v => f(a(v), b(v), c(v)));
       }
       if (t === 'pi') return node(() => Math.PI);
       const at = names.indexOf(t);
-      if (at < 0) fail(`„${t}“ ist unbekannt`);
+      if (at < 0) fail(`“${t}” is unknown`);
       return node(v => v[at]);
     }
     const power = depth => { const a = atom(depth); if (tok[p] !== '^') return a; p++; const b = power(depth + 1), f = FN.get('pow'); return node(v => f(a(v), b(v))); };
@@ -51,7 +51,7 @@
     const sum = level(product, { '+': (a, b) => a + b, '-': (a, b) => a - b });
     const compare = level(sum, { '<': (a, b) => (a < b ? 1 : 0), '>': (a, b) => (a > b ? 1 : 0) });
     const run = compare(0);
-    if (p < tok.length) fail(`„${tok[p]}“ passt hier nicht`);
+    if (p < tok.length) fail(`“${tok[p]}” doesn't fit here`);
     return { run, nodes };
   }
 
@@ -64,24 +64,24 @@
 
   // Prüft und begrenzt ein Bauteil; wirft mit verständlicher Meldung bei kaputten Formeln
   function cleanPart(raw, nr) {
-    if (!raw || typeof raw !== 'object' || !TYPES.includes(raw.art)) throw new Error(`.astron: Bauteil ${nr + 1} braucht „art“: ${TYPES.join(', ')}.`);
+    if (!raw || typeof raw !== 'object' || !TYPES.includes(raw.art)) throw new Error(`.astron: part ${nr + 1} needs “art”: ${TYPES.join(', ')}.`);
     const out = { art: raw.art, groesse: num(raw.groesse, 0.2, 14, 1), hell: num(raw.hell, 0, 3, 1), ab: num(raw.ab, 0, 1, 0), bis: num(raw.bis, 0, 1, 1) };
     if (raw.farben !== undefined) {
-      if (!Array.isArray(raw.farben) || raw.farben.length !== 3 || !raw.farben.every(c => typeof c === 'string' && HEX.test(c))) throw new Error(`.astron: „farben“ in Bauteil ${nr + 1} braucht drei Werte wie #ffae4a.`);
+      if (!Array.isArray(raw.farben) || raw.farben.length !== 3 || !raw.farben.every(c => typeof c === 'string' && HEX.test(c))) throw new Error(`.astron: “farben” in part ${nr + 1} needs three values like #ffae4a.`);
       out.farben = [...raw.farben];
     }
     const list = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []).filter(Array.isArray);
     if (raw.art === 'formel') {
       out.anzahl = Math.round(num(raw.anzahl, 1, MAX_POINTS, 4000));
       out.werte = Object.fromEntries(Object.entries(raw.werte && typeof raw.werte === 'object' ? raw.werte : {}).slice(0, 24).map(([k, v]) => {
-        if (!NAME.test(k) || VARS.includes(k) || FN.has(k) || k === 'pi') throw new Error(`.astron: „${k.slice(0, 20)}“ geht nicht als Name in „werte“.`);
+        if (!NAME.test(k) || VARS.includes(k) || FN.has(k) || k === 'pi') throw new Error(`.astron: “${k.slice(0, 20)}” can't be used as a name in “werte”.`);
         return [k, formula(v, '0')];
       }));
       for (const [k, d] of [['x', '0'], ['y', '0'], ['z', '0'], ['ton', 'u'], ['zeit', 'u']]) out[k] = formula(raw[k], d);
     }
     if (raw.art === 'linie') {
       out.punkte = list(raw.punkte, 400).map(p => vec(p));
-      if (out.punkte.length < 2) throw new Error(`.astron: Bauteil ${nr + 1} (linie) braucht mindestens zwei „punkte“.`);
+      if (out.punkte.length < 2) throw new Error(`.astron: part ${nr + 1} (linie) needs at least two “punkte”.`);
       Object.assign(out, { anzahl: Math.round(num(raw.anzahl, 1, MAX_POINTS, 1500)), dicke: num(raw.dicke, 0, 1, 0.02), ton: num(raw.ton, 0, 1, 0.4), rund: raw.rund !== false });
     }
     if (raw.art === 'zweige') {
@@ -102,7 +102,7 @@
   };
   function cleanFree(raw) {
     const teile = (Array.isArray(raw.bauteile) ? raw.bauteile : []).slice(0, MAX_PARTS).map(cleanPart);
-    if (!teile.length) throw new Error('.astron: Eine freie Form braucht „bauteile“.');
+    if (!teile.length) throw new Error('.astron: a free form needs “bauteile”.');
     let points = 0, work = 0;
     for (const t of teile) {
       const n = t.art === 'zweige' ? t.zahl * t.laenge * t.dichte : t.anzahl ?? t.punkte.length;
@@ -111,8 +111,8 @@
       if (t.art === 'baum') work += 2e5;
       if (t.art === 'zweige') work += t.zahl * t.laenge * compile(t.raum, ['x', 'y', 'z']).nodes;
     }
-    if (points > MAX_POINTS) throw new Error(`.astron: Zu viele Punkte (${points}, erlaubt sind ${MAX_POINTS}).`);
-    if (work > MAX_WORK) throw new Error('.astron: Die Formeln sind zu aufwendig. Weniger Punkte oder kürzere Formeln.');
+    if (points > MAX_POINTS) throw new Error(`.astron: Too many points (${points}, the limit is ${MAX_POINTS}).`);
+    if (work > MAX_WORK) throw new Error('.astron: the formulas are too complex. Use fewer points or shorter formulas.');
     const b = raw.bewegung && typeof raw.bewegung === 'object' ? raw.bewegung : {}, a = raw.aufbau && typeof raw.aufbau === 'object' ? raw.aufbau : {};
     return { bauteile: teile, aufbau: { dauer: num(a.dauer, 0, 120, 14), mit: a.mit === 'zeit' ? 'zeit' : 'projekt', ...(a.voll === undefined ? {} : { voll: Math.round(num(a.voll, 10, 200000, VOLL)) }) },
       bewegung: { drehung: num(b.drehung, -2, 2, 0.1), atmen: num(b.atmen, 0, 0.3, 0.015), impulse: num(b.impulse, 0, 3, 0), impulstempo: num(b.impulstempo, 0, 4, 1), funkeln: num(b.funkeln, 0, 1, 0.3) } };
