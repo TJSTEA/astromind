@@ -9,5 +9,5 @@ for (const pre of document.querySelectorAll('.doc pre')) {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'So sieht dieses Beispiel aus');
   box.prepend(canvas);
-  astronPreview(canvas, astron.parse(JSON.stringify(j.astron ? j : { astron: 1, name: 'Beispiel', form: 'frei', farben: ['#f4ecff', '#8fa8ff', '#3b5bdb'], hintergrund: '#05060c', aufbau: { dauer: 10, mit: 'zeit' }, bewegung: { drehung: 0.2, impulse: 0.8 }, bauteile: [j] })), { zoom: 0.84 });
+  astronPreview(canvas, astron.parse(JSON.stringify(j.astron ? j : { astron: 1, name: 'Beispiel', form: 'frei', farben: ['#f4ecff', '#8fa8ff', '#3b5bdb'], hintergrund: '#05060c', aufbau: { dauer: 10, mit: 'zeit' }, bewegung: { drehung: 0.2, impulse: 0.8 }, bauteile: [j] })), { zoom: 0.84, light: 3 });
 }

@@ -7,11 +7,11 @@
   <meta name="description" content="Anleitung zu Astromind: Team, Konten, API-Anbieter, Plugins, MCP-Server, Mac steuern, Einstellungen und eigene .astron-Designs.">
   <title>Dokumentation – Astromind</title>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="style.css?v=316ccfcda5">
+  <link rel="stylesheet" href="style.css?v=cc359d41b2">
   <script defer src="astron.js?v=0052df5f40"></script>
-  <script defer src="astron-form.js?v=6a6c55441c"></script>
-  <script defer src="preview.js?v=e772391548"></script>
-  <script defer src="docs.js?v=1a3c768d1c"></script>
+  <script defer src="astron-form.js?v=bcfba37eea"></script>
+  <script defer src="preview.js?v=d8b01177cd"></script>
+  <script defer src="docs.js?v=de4db609c4"></script>
   <script defer src="app.js?v=29bf9b75aa"></script>
 </head>
 <body class="sub">
@@ -242,11 +242,11 @@
 </section>
 <section>
 <h2 id="frei">Freie Formen: Gehirn, Baum, alles andere</h2>
-<p>Mit <code>"form": "frei"</code> baust du jede Form selbst. Sie besteht aus bis zu 16 <strong>Bauteilen</strong> mit zusammen höchstens 60 000 Punkten. Die Einträge deines Projekts setzen sich als Sterne auf diese Punkte.</p>
+<p>Mit <code>"form": "frei"</code> baust du jede Form selbst. Sie besteht aus bis zu 16 <strong>Bauteilen</strong> mit zusammen höchstens 160 000 Punkten. Die Einträge deines Projekts setzen sich als Sterne auf diese Punkte.</p>
 <p>Der Raum reicht in jede Richtung von etwa -1 bis 1: <code>x</code> nach rechts, <code>y</code> nach oben, <code>z</code> zur Kamera.</p>
 <h3>Gemeinsame Felder aller Bauteile</h3>
 <div class="table"><table><thead><tr><th>Feld</th><th>Bereich</th><th>Wirkung</th></tr></thead><tbody>
-<tr><td><code>groesse</code></td><td>0.2 bis 6</td><td>Größe der Punkte</td></tr>
+<tr><td><code>groesse</code></td><td>0.2 bis 14</td><td>Größe der Punkte</td></tr>
 <tr><td><code>hell</code></td><td>0 bis 3</td><td>Helligkeit</td></tr>
 <tr><td><code>farben</code></td><td>drei Farben</td><td>Eigene Farben nur für dieses Bauteil. Ohne Angabe gelten die Farben des Designs. Ab Astromind 1.0.1.</td></tr>
 <tr><td><code>ab</code>, <code>bis</code></td><td>0 bis 1</td><td>Wann das Bauteil während des Aufbaus wächst. 0 ist der Anfang, 1 das Ende.</td></tr>
@@ -307,8 +307,8 @@
               "impulstempo": 0.9, "funkeln": 0.35 }</code></pre>
 <ul>
 <li><code>dauer</code>: Sekunden, bis die Form steht (0 bis 120).</li>
-<li><code>mit</code>: <code>"projekt"</code> lässt die Form mit der Zahl deiner Einträge wachsen. <code>"zeit"</code> baut sie immer ganz auf.</li>
-<li><code>voll</code>: Zahl der Einträge bis zur vollen Größe (10 bis 20000), nur mit <code>"projekt"</code>. Die Form fängt dann klein an und wird mit dem Projekt mächtig. Ohne Angabe reichen 60 Einträge. Ab Astromind 1.0.1.</li>
+<li><code>mit</code>: <code>"projekt"</code> lässt die Form mit der Zahl deiner Dateien und Einträge wachsen: erst schnell, dann immer mächtiger bis 10 000. <code>"zeit"</code> baut sie immer ganz auf.</li>
+<li><code>voll</code>: Zahl der Einträge bis zur vollen Größe (10 bis 200000), nur mit <code>"projekt"</code>. Ohne Angabe sind es 10 000.</li>
 <li><code>impulse</code>: Lichtwellen, die in Wuchsrichtung durch die Form laufen.</li>
 </ul>
 <h3>Beispiel: ein kleiner Baum</h3>
@@ -325,7 +325,7 @@
       "raum": "0.7 - x^2 - (y - 0.35)^2 - z^2" }
   ]
 }</code></pre>
-<p>Der <a class="in" href="designs/Tree%20of%20Time.astron" download>Tree of Time</a> zeigt, wie weit das geht: vier Bauteile vom Typ <code>baum</code> mit gleicher Saat für Holz, Nebel, Laub und Blüten, dazu Formeln für Wurzeln, Licht im Stamm und schwebende Funken. Das <a class="in" href="designs/Gehirn.astron" download>Gehirn</a> ist einfacher gebaut: Zweige als Nerven, zwei Formeln für Hirnrinde und Kleinhirn und eine Linie als Hirnstamm. Öffne es im Texteditor und ändere, was du magst. Du kannst auch eine KI bitten, dir ein Design zu schreiben, wenn du ihr diese Seite gibst.</p>
+<p>Der <a class="in" href="designs/Tree%20of%20Time.astron" download>Tree of Time</a> zeigt, wie weit das geht: drei Bauteile vom Typ <code>baum</code> mit gleicher Saat für Äste, Laub und Blüten, dazu Formeln für die Wolken der Krone, Wurzeln, Licht im Stamm und schwebende Funken. Das <a class="in" href="designs/Gehirn.astron" download>Gehirn</a> ist einfacher gebaut: Zweige als Nerven, zwei Formeln für Hirnrinde und Kleinhirn und eine Linie als Hirnstamm. Öffne es im Texteditor und ändere, was du magst. Du kannst auch eine KI bitten, dir ein Design zu schreiben, wenn du ihr diese Seite gibst.</p>
 </section>
 <section>
 <h2 id="daten">Daten und Sicherheit</h2>

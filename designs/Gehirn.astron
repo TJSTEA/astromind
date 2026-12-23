@@ -6,7 +6,7 @@
   "farben": ["#f4ecff", "#a78bfa", "#3b5bdb"],
   "hintergrund": "#020208",
   "gestalt": { "neigung": 0.18, "nebel": 0.5, "leuchten": 1.1 },
-  "aufbau": { "dauer": 22, "mit": "zeit" },
+  "aufbau": { "dauer": 22, "mit": "projekt" },
   "bewegung": { "drehung": 0.12, "atmen": 0.012, "impulse": 1.6, "impulstempo": 0.9, "funkeln": 0.35 },
   "bauteile": [
     {
@@ -16,7 +16,7 @@
       "ton": 0.05, "bis": 0.85, "groesse": 1.1, "hell": 1.2
     },
     {
-      "art": "formel", "anzahl": 15000, "groesse": 0.85, "hell": 0.75, "ab": 0.45,
+      "art": "formel", "anzahl": 15000, "groesse": 0.85, "hell": 0.75, "ab": 0.3,
       "werte": {
         "seite": "wenn(w - 0.5, 1, 0-1)",
         "h": "1 - 2*u",

@@ -1,7 +1,7 @@
 // Freie .astron-Formen: Bauteile (Formel, Linie, Zweige, Punkte) werden zu einer Punktwolke.
 // Formeln laufen durch einen eigenen kleinen Rechner – nie durch eval. Es gibt nur Zahlen, die Namen unten und feste Obergrenzen.
 (function () {
-  const MAX_POINTS = 60000, MAX_WORK = 6e6, MAX_NODES = 300, MAX_PARTS = 16;
+  const MAX_POINTS = 160000, MAX_WORK = 2e7, MAX_NODES = 300, MAX_PARTS = 16;
   const fract = x => x - Math.floor(x), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const rand = (x, y = 0, z = 0) => fract(Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453);
   function noise(x, y = 0, z = 0) {
@@ -65,7 +65,7 @@
   // Prüft und begrenzt ein Bauteil; wirft mit verständlicher Meldung bei kaputten Formeln
   function cleanPart(raw, nr) {
     if (!raw || typeof raw !== 'object' || !TYPES.includes(raw.art)) throw new Error(`.astron: Bauteil ${nr + 1} braucht „art“: ${TYPES.join(', ')}.`);
-    const out = { art: raw.art, groesse: num(raw.groesse, 0.2, 6, 1), hell: num(raw.hell, 0, 3, 1), ab: num(raw.ab, 0, 1, 0), bis: num(raw.bis, 0, 1, 1) };
+    const out = { art: raw.art, groesse: num(raw.groesse, 0.2, 14, 1), hell: num(raw.hell, 0, 3, 1), ab: num(raw.ab, 0, 1, 0), bis: num(raw.bis, 0, 1, 1) };
     if (raw.farben !== undefined) {
       if (!Array.isArray(raw.farben) || raw.farben.length !== 3 || !raw.farben.every(c => typeof c === 'string' && HEX.test(c))) throw new Error(`.astron: „farben“ in Bauteil ${nr + 1} braucht drei Werte wie #ffae4a.`);
       out.farben = [...raw.farben];
@@ -114,15 +114,17 @@
     if (points > MAX_POINTS) throw new Error(`.astron: Zu viele Punkte (${points}, erlaubt sind ${MAX_POINTS}).`);
     if (work > MAX_WORK) throw new Error('.astron: Die Formeln sind zu aufwendig. Weniger Punkte oder kürzere Formeln.');
     const b = raw.bewegung && typeof raw.bewegung === 'object' ? raw.bewegung : {}, a = raw.aufbau && typeof raw.aufbau === 'object' ? raw.aufbau : {};
-    return { bauteile: teile, aufbau: { dauer: num(a.dauer, 0, 120, 14), mit: a.mit === 'zeit' ? 'zeit' : 'projekt', ...(a.voll === undefined ? {} : { voll: Math.round(num(a.voll, 10, 20000, 60)) }) },
+    return { bauteile: teile, aufbau: { dauer: num(a.dauer, 0, 120, 14), mit: a.mit === 'zeit' ? 'zeit' : 'projekt', ...(a.voll === undefined ? {} : { voll: Math.round(num(a.voll, 10, 200000, VOLL)) }) },
       bewegung: { drehung: num(b.drehung, -2, 2, 0.1), atmen: num(b.atmen, 0, 0.3, 0.015), impulse: num(b.impulse, 0, 3, 0), impulstempo: num(b.impulstempo, 0, 4, 1), funkeln: num(b.funkeln, 0, 1, 0.3) } };
   }
 
-  // Wie weit die Form bei so vielen Einträgen gewachsen ist (0–1). „voll“ = Einträge bis zur vollen Größe
+  // Gemeinsames Maß aller Designs für die Projektgröße (0–1): kleine Projekte kommen schnell voran, richtig mächtig wird es erst bei Tausenden Dateien
+  const VOLL = 10000;
+  const size = (eintraege, voll = VOLL) => clamp(eintraege / voll, 0, 1) ** 0.4;
+  // Wie weit eine freie Form gewachsen ist (0–1). „voll“ = Einträge bis zur vollen Größe
   function reveal({ mit, voll }, eintraege) {
     if (mit === 'zeit') return 1;
-    if (voll) return 0.1 + 0.9 * Math.sqrt(clamp(eintraege / voll, 0, 1));
-    return 0.2 + 0.8 * FN.get('smooth')(0, 60, eintraege);
+    return 0.1 + 0.9 * size(eintraege, voll);
   }
 
   // Baum als Liste kurzer Holzstücke, Ebene für Ebene; d = Weg vom Boden aus
@@ -234,6 +236,6 @@
     pts.forEach((p, i) => { out.position.set(p.slice(0, 3), i * 3); out.shade[i] = p[3]; out.birth[i] = p[4]; out.size[i] = p[5]; out.glow[i] = p[6]; out.seed[i] = rand(i, 5.7); });
     return out;
   }
-  const api = { cleanFree, build, compile, reveal };
+  const api = { cleanFree, build, compile, reveal, size };
   if (typeof module !== 'undefined') module.exports = api; else window.astronForm = api;
 })();

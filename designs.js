@@ -3,7 +3,7 @@
   const $ = s => document.querySelector(s), stage = $('#stage'), canvas = $('#preview');
   // Das Standbild bleibt stehen, bis die lebende Fassung da ist
   fetch('designs/Tree%20of%20Time.astron').then(r => r.text()).then(t => {
-    const d = astron.parse(t), start = () => astronPreview(stage, d, { clear: true, zoom: 0.88 });
+    const d = astron.parse(t), start = () => astronPreview(stage, d, { clear: true, zoom: 0.8 });
     if (!start()) return; // ohne WebGL bleibt das Standbild
     stage.parentElement.classList.add('live');
     $('#again').onclick = start;
