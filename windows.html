@@ -56,12 +56,13 @@
     <main id="main">
 <div class="doc-head">
 <h1>Astromind für Windows</h1>
-<p>Eine frühe Testversion für Windows 10 und 11 (64 Bit). Sie wurde auf einem Mac gebaut und lief noch auf keinem Windows-PC. Rechne mit Fehlern.</p>
+<p>Eine frühe Testversion für Windows 10 und 11 (64 Bit). Die wichtigsten Funktionen sind auf einem PC mit Windows 11 erprobt. Rechne trotzdem mit Fehlern.</p>
 </div>
 <section>
 <h2 id="download">Download</h2>
-<p><strong>Neue Testversion folgt.</strong> Die erste Testversion ist zurückgezogen.</p>
-<p class="note">Hast du Testversion 1 installiert? Entferne darin kein zusätzliches Konto. Wegen eines Fehlers löscht sie dabei Dateien aus deinem echten Claude- oder Codex-Ordner, zum Beispiel deine Plugins.</p>
+<p><a class="button primary" href="https://github.com/TJSTEA/astromind/releases/download/windows-test-2/Astromind-Setup-1.0.4.exe"><svg aria-hidden="true"><use href="#load"/></svg>Testversion 2 laden (125 MB)</a></p>
+<p>Die Datei prüfst du in PowerShell mit <code>Get-FileHash Astromind-Setup-1.0.4.exe</code>. Das Ergebnis muss lauten: <code style="overflow-wrap:anywhere">3EB6F25024AB4B4DF0B9645328E1C7BC63E7385D882ED39F05FCA3DC37156D4A</code></p>
+<p class="note">Hast du noch Testversion 1 (1.0.3)? Installiere Version 2 darüber und entferne vorher kein zusätzliches Konto. Version 1 löscht dabei Dateien aus deinem echten Claude- oder Codex-Ordner. In Version 2 ist das behoben.</p>
 </section>
 <section>
 <h2 id="installieren">Installieren</h2>
@@ -75,7 +76,8 @@
 <section>
 <h2 id="luecken">Was noch fehlt</h2>
 <ul>
-<li>Automatische Updates: Neue Testversionen lädst du hier von Hand.</li>
+<li>Automatische Updates sind eingebaut, aber noch nicht erprobt. Kommt keins an, lädst du die neue Version hier.</li>
+<li>Codex ist auf Windows noch nicht getestet.</li>
 <li>PC steuern und Videos ansehen gibt es bisher nur auf dem Mac.</li>
 <li>Word-Dateien zeigt Astromind nicht selbst an. Sie öffnen sich in deinem Standardprogramm.</li>
 <li>Sicherungen vor einem Lauf legt Astromind nur für Projekte bis 150 MB an.</li>
