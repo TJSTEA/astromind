@@ -7,8 +7,12 @@
   <meta name="description" content="Anleitung zu Astromind: Team, Konten, API-Anbieter, Plugins, MCP-Server, Mac steuern, Einstellungen und eigene .astron-Designs.">
   <title>Dokumentation – Astromind</title>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=0e36c4b130">
+  <script defer src="astron.js?v=0052df5f40"></script>
+  <script defer src="astron-form.js?v=c233ddf06c"></script>
+  <script defer src="preview.js?v=adc7d70c32"></script>
+  <script defer src="docs.js?v=7d099f07a8"></script>
+  <script defer src="app.js?v=29bf9b75aa"></script>
 </head>
 <body class="sub">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -48,26 +52,33 @@
 
   <div class="wrap doc">
     <aside><nav class="toc" aria-label="Inhalt der Dokumentation">
-      <a href="#start">Erste Schritte</a>
+      <strong>Loslegen</strong>
+      <a href="#einstieg">Erste Schritte</a>
       <a href="#team">Team-Chat</a>
       <a href="#befehle">Befehle mit /</a>
       <a href="#konten">Konten und Limits</a>
-      <a href="#api">Weitere KIs per API-Schlüssel</a>
+      <strong>Erweitern</strong>
+      <a href="#api">Weitere KIs per API</a>
       <a href="#plugins">Plugins und Skills</a>
       <a href="#mcp">MCP-Server</a>
       <a href="#mac">Mac steuern</a>
-      <a href="#galaxie">Galaxie, Bibliothek und Karte</a>
+      <strong>Arbeiten</strong>
+      <a href="#galaxie">Galaxie und Karte</a>
       <a href="#einstellungen">Einstellungen</a>
-      <a href="#astron">Eigene Designs: das .astron-Format</a>
-      <a href="#frei">Freie Formen: Gehirn, Baum, alles andere</a>
+      <strong>Gestalten</strong>
+      <a href="#astron">Das .astron-Format</a>
+      <a href="#frei">Freie Formen</a>
+      <strong>Sicherheit und Hilfe</strong>
       <a href="#daten">Daten und Sicherheit</a>
       <a href="#hilfe">Hilfe bei Problemen</a>
     </nav></aside>
     <main id="main">
+<div class="doc-head">
 <h1>Dokumentation</h1>
 <p class="intro">Von der Installation bis zum eigenen Kartendesign. Astromind läuft auf macOS 13 oder neuer.</p>
-<section>
-<h2 id="start">Erste Schritte</h2>
+</div>
+<section class="steps">
+<h2 id="einstieg">Erste Schritte</h2>
 <ol>
 <li><strong>Installieren</strong><p>Lade die DMG-Datei und zieh Astromind in den Programme-Ordner. Beim ersten Start meldet macOS, dass es den Entwickler nicht prüfen kann. Öffne Systemeinstellungen → Datenschutz &amp; Sicherheit und klicke auf „Dennoch öffnen“.</p></li>
 <li><strong>KI verbinden</strong><p>Klicke unten links auf dein Konto, dann auf Einstellungen → Konten. „Verbinden“ installiert das Programm des Anbieters und öffnet die Anmeldung. Ein Anbieter reicht.</p></li>
@@ -78,6 +89,7 @@
 <section>
 <h2 id="team">Team-Chat</h2>
 <p>Im Team-Chat plant <strong>Astro</strong> deinen Auftrag, zerlegt ihn in Schritte und verteilt sie. Schritte ohne Abhängigkeit laufen gleichzeitig.</p>
+<figure><img src="assets/chat.webp" width="1600" height="1029" loading="lazy" alt="Team-Chat mit einem Plan von Astro und den Ergebnissen von Gemini, Codex und Claude"></figure>
 <dl class="facts">
 <div><dt>Jemanden direkt ansprechen</dt><dd>Schreib <code>@Claude</code>, <code>@Codex</code> oder den Namen eines eigenen Agenten. Die KIs reichen Arbeit auf dieselbe Weise weiter.</dd></div>
 <div><dt>Dateien mitgeben</dt><dd>Tippe <code>@</code> und einen Dateinamen, nutze das Plus oder füge ein Bild aus der Zwischenablage ein.</dd></div>
@@ -90,7 +102,7 @@
 <section>
 <h2 id="befehle">Befehle mit /</h2>
 <p>Tippe <code>/</code> in die Chatleiste. Die Vorschau zeigt Astro-Befehle und die Skills und Befehle, die in deinen KI-Programmen installiert sind.</p>
-<table><thead><tr><th>Befehl</th><th>Wirkung</th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th>Befehl</th><th>Wirkung</th></tr></thead><tbody>
 <tr><td><code>/video Link Frage</code></td><td>Ein Video ansehen lassen</td></tr>
 <tr><td><code>/merken Link Thema</code></td><td>Referenzbilder aus einem Video in der Galaxie ablegen</td></tr>
 <tr><td><code>/notiz Thema</code></td><td>Wissen als verlinkte Notiz festhalten</td></tr>
@@ -100,7 +112,7 @@
 <tr><td><code>/sicherungen</code></td><td>Frühere Stände im Finder zeigen</td></tr>
 <tr><td><code>/nutzung</code> <code>/plugins</code> <code>/einstellungen</code></td><td>Limits, Erweiterungen oder Einstellungen öffnen</td></tr>
 <tr><td><code>/stopp</code></td><td>Laufende Arbeit anhalten</td></tr>
-</tbody></table>
+</tbody></table></div>
 </section>
 <section>
 <h2 id="konten">Konten und Limits</h2>
@@ -162,6 +174,7 @@
 </section>
 <section>
 <h2 id="galaxie">Galaxie, Bibliothek und Karte</h2>
+<figure><img src="assets/karte.webp" width="1600" height="1029" loading="lazy" alt="Karte eines Projekts als schwarzes Loch"></figure>
 <dl class="facts">
 <div><dt>Galaxie</dt><dd>Die Notizen deines Projekts: normale Markdown-Dateien, kompatibel mit Obsidian, mit <code>[[Links]]</code>, Tags, Rückverweisen und Canvas. Einen vorhandenen Vault öffnest du einfach als Projekt.</dd></div>
 <div><dt>Bibliothek</dt><dd>Alle Bilder, Videos, Dokumente und Tondateien, die deine KIs erstellt haben. Videos und Ton spielt Astromind selbst ab.</dd></div>
@@ -172,7 +185,7 @@
 <section>
 <h2 id="einstellungen">Einstellungen</h2>
 <h3>Allgemein</h3>
-<table><thead><tr><th>Einstellung</th><th>Bedeutung</th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th>Einstellung</th><th>Bedeutung</th></tr></thead><tbody>
 <tr><td>Plan sofort starten</td><td>Aus: Du siehst den Plan zuerst und startest ihn selbst.</td></tr>
 <tr><td>Max. Weitergaben</td><td>Wie oft KIs einander pro Auftrag Arbeit geben dürfen. Begrenzt den Verbrauch.</td></tr>
 <tr><td>Standard für alle KIs</td><td>„Nur Projektordner“ oder „Volle Rechte“. Pro Agent änderbar.</td></tr>
@@ -180,7 +193,7 @@
 <tr><td>Videos ansehen</td><td>Für Links aus dem Internet einmalig einrichten.</td></tr>
 <tr><td>Projekt vor jedem Lauf sichern</td><td>Hebt die letzten acht Stände auf.</td></tr>
 <tr><td>Prüfung vor Weitergabe</td><td>Wer prüft und wie oft nachgebessert wird.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Agenten</h3>
 <p>Name, Stärken, Modell, Denkaufwand, Farbe, Rechte und Konto je Teammitglied. Du kannst dieselbe KI mehrfach mit verschiedenen Aufgaben anlegen.</p>
 <h3>Astro</h3>
@@ -204,15 +217,15 @@
   "hintergrund": "#060102",
   "gestalt": { "arme": 6, "windung": 1.6, "leuchten": 2 }
 }</code></pre>
-<table><thead><tr><th>Feld</th><th>Bedeutung</th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th>Feld</th><th>Bedeutung</th></tr></thead><tbody>
 <tr><td><code>astron</code></td><td>Version des Formats, immer <code>1</code></td></tr>
 <tr><td><code>form</code></td><td><code>loch</code>, <code>galaxie</code> oder <code>frei</code></td></tr>
 <tr><td><code>farben</code></td><td>Genau drei Farben: innen, Mitte, außen</td></tr>
 <tr><td><code>hintergrund</code></td><td>Farbe des Himmels</td></tr>
 <tr><td><code>gestalt</code></td><td>Feineinstellung, siehe unten. Alles darin ist freiwillig.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>Werte in „gestalt“</h3>
-<table><thead><tr><th>Wert</th><th>Bereich</th><th>Wirkung</th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th>Wert</th><th>Bereich</th><th>Wirkung</th></tr></thead><tbody>
 <tr><td><code>arme</code></td><td>1 bis 8</td><td>Zahl der Spiralarme</td></tr>
 <tr><td><code>windung</code></td><td>0 bis 9</td><td>Wie eng sich die Arme drehen</td></tr>
 <tr><td><code>kern</code></td><td>0 bis 0.7</td><td>Anteil der Teilchen in der Mitte</td></tr>
@@ -224,7 +237,7 @@
 <tr><td><code>neigung</code></td><td>-1.4 bis 1.4</td><td>Kippung zur Kamera</td></tr>
 <tr><td><code>tempo</code></td><td>-3 bis 3</td><td>Geschwindigkeit, negativ dreht rückwärts</td></tr>
 <tr><td><code>leuchten</code> <code>nebel</code> <code>sterne</code></td><td>bis 3</td><td>Helligkeit, Nebel und Sternenhimmel</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Für <code>frei</code> gelten <code>neigung</code>, <code>tempo</code>, <code>leuchten</code>, <code>nebel</code> und <code>sterne</code>.</p>
 </section>
 <section>
@@ -232,24 +245,24 @@
 <p>Mit <code>"form": "frei"</code> baust du jede Form selbst. Sie besteht aus bis zu 16 <strong>Bauteilen</strong> mit zusammen höchstens 60 000 Punkten. Die Einträge deines Projekts setzen sich als Sterne auf diese Punkte.</p>
 <p>Der Raum reicht in jede Richtung von etwa -1 bis 1: <code>x</code> nach rechts, <code>y</code> nach oben, <code>z</code> zur Kamera.</p>
 <h3>Gemeinsame Felder aller Bauteile</h3>
-<table><thead><tr><th>Feld</th><th>Bereich</th><th>Wirkung</th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th>Feld</th><th>Bereich</th><th>Wirkung</th></tr></thead><tbody>
 <tr><td><code>groesse</code></td><td>0.2 bis 6</td><td>Größe der Punkte</td></tr>
 <tr><td><code>hell</code></td><td>0 bis 3</td><td>Helligkeit</td></tr>
 <tr><td><code>ab</code>, <code>bis</code></td><td>0 bis 1</td><td>Wann das Bauteil während des Aufbaus wächst. 0 ist der Anfang, 1 das Ende.</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>zweige: Nerven, Wurzeln, Blitze</h3>
 <p>Zweige wachsen von Startpunkten los und verzweigen sich. Sie bleiben in dem Raum, den du mit <code>raum</code> vorgibst: Dort, wo die Formel größer als 0 ist, dürfen sie hin.</p>
 <pre><code>{ "art": "zweige", "start": [[0, -0.9, 0]], "zahl": 300, "laenge": 26,
   "schritt": 0.035, "kurve": 0.5, "richtung": [0, 0.6, 0],
   "raum": "1 - x^2 - y^2 - z^2" }</code></pre>
-<table><thead><tr><th>Feld</th><th>Wirkung</th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th>Feld</th><th>Wirkung</th></tr></thead><tbody>
 <tr><td><code>zahl</code>, <code>laenge</code>, <code>schritt</code></td><td>Anzahl der Zweige, Schritte je Zweig und Länge eines Schritts</td></tr>
 <tr><td><code>kurve</code></td><td>0 wächst gerade, 2 sehr verschlungen</td></tr>
 <tr><td><code>richtung</code></td><td>Wohin alles eher wächst</td></tr>
 <tr><td><code>dichte</code>, <code>dicke</code></td><td>Punkte je Schritt und Breite der Bahn</td></tr>
 <tr><td><code>saat</code></td><td>Eine andere Zahl ergibt andere Zweige</td></tr>
 <tr><td><code>ton</code></td><td>Startfarbe, 0 innen bis 1 außen</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>linie: Kurven durch Punkte</h3>
 <pre><code>{ "art": "linie", "punkte": [[-0.8, 0, 0], [0, 0.6, 0], [0.8, 0, 0]],
   "anzahl": 1500, "dicke": 0.02, "rund": true }</code></pre>
@@ -262,14 +275,14 @@
   "x": "k*cos(a)", "y": "h", "z": "k*sin(a)",
   "ton": "0.5 + 0.5*rausch(3*a, 4*h)", "zeit": "0.5 + 0.5*h" }</code></pre>
 <p>Das ist eine Kugel, die von unten nach oben wächst. <code>ton</code> wählt die Farbe, <code>zeit</code> den Moment, in dem der Punkt erscheint; beide gehen von 0 bis 1.</p>
-<table><thead><tr><th>Erlaubt</th><th></th></tr></thead><tbody>
+<div class="table"><table><thead><tr><th>Erlaubt</th><th></th></tr></thead><tbody>
 <tr><td>Rechnen</td><td><code>+ - * / % ^ ( ) &lt; &gt;</code> und <code>pi</code></td></tr>
 <tr><td>Winkel</td><td><code>sin cos tan asin acos atan atan2</code> (Bogenmaß)</td></tr>
 <tr><td>Zahlen</td><td><code>abs sqrt exp log floor round sign min max pow</code></td></tr>
 <tr><td>Formen</td><td><code>clamp(x, von, bis)</code>, <code>mix(a, b, anteil)</code>, <code>smooth(von, bis, x)</code></td></tr>
 <tr><td>Auswahl</td><td><code>wenn(bedingung, dann, sonst)</code></td></tr>
 <tr><td>Zufall</td><td><code>rausch(x, y, z)</code> weich von -1 bis 1, <code>zufall(x, y, z)</code> von 0 bis 1</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3>aufbau und bewegung</h3>
 <pre><code>"aufbau":   { "dauer": 22, "mit": "zeit" },
 "bewegung": { "drehung": 0.12, "atmen": 0.01, "impulse": 1.6,
