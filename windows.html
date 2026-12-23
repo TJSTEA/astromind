@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030408">
+  <meta name="description" content="Testversion von Astromind für Windows: Download, Installation und bekannte Lücken.">
+  <meta name="robots" content="noindex">
+  <title>Windows-Testversion – Astromind</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css?v=cc359d41b2">
+  <script defer src="app.js?v=29bf9b75aa"></script>
+</head>
+<body class="sub">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="orbit" viewBox="0 0 42 36">
+      <g transform="rotate(-18 21 18)" fill="none" stroke="currentColor">
+        <path d="M10 18a11 11 0 0 1 22 0" stroke-width="3.3"/>
+        <path d="M11 20a10.3 10.3 0 0 0 20 0" stroke-width="2.1"/>
+        <ellipse cx="21" cy="18" rx="19.8" ry="3.1" stroke-width="2.2"/>
+      </g>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M17.1.9c.14 1.34-.43 2.8-1.23 3.78-.9 1.09-2.32 1.9-3.68 1.78-.16-1.34.52-2.84 1.31-3.72C14.3 1.8 15.84 1 17.1.9ZM21.56 17c-.49 1.15-.72 1.67-1.35 2.68-.91 1.38-2.19 3.23-3.77 3.26-1.38.03-1.81-.89-3.79-.88-1.97.01-2.47.89-3.84.89-1.58 0-2.75-1.66-3.66-3.04-2.5-3.84-2.79-8.34-1.25-10.72a5.56 5.56 0 0 1 4.46-2.71c1.65 0 2.69.9 4.06.9 1.34 0 2.16-.91 4.03-.91 1.58 0 3.25.88 4.34 2.32-3.8 2.08-3.18 7.08.77 8.21Z"/>
+    </symbol>
+    <symbol id="load" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.7Q6.5 3 8 4l12 7q1.6 1 0 2L8 20q-1.5 1-1.5-.7Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="glass">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a>
+    <nav id="links" aria-label="Hauptmenü">
+      <a href="index.html">Übersicht</a>
+      <a href="index.html#features">Features</a>
+      <a href="designs.html">Designs</a>
+      <a href="docs.html">Dokumentation</a>
+      <a href="index.html#sicherheit">Sicherheit</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="button primary" href="index.html#download"><svg aria-hidden="true"><use href="#load"/></svg>Download</a>
+    <button class="toggle" aria-label="Menü öffnen" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+  </header>
+
+  <div class="wrap doc">
+    <aside><nav class="toc" aria-label="Inhalt der Seite">
+      <a href="#download">Download</a>
+      <a href="#installieren">Installieren</a>
+      <a href="#luecken">Was noch fehlt</a>
+    </nav></aside>
+    <main id="main">
+<div class="doc-head">
+<h1>Astromind für Windows</h1>
+<p>Eine frühe Testversion für Windows 10 und 11 (64 Bit). Sie wurde auf einem Mac gebaut und lief noch auf keinem Windows-PC. Rechne mit Fehlern.</p>
+</div>
+<section>
+<h2 id="download">Download</h2>
+<p><a class="button primary" href="https://github.com/TJSTEA/astromind/releases/download/windows-test-1/Astromind-Setup-1.0.3.exe"><svg aria-hidden="true"><use href="#load"/></svg>Testversion laden (125 MB)</a></p>
+<p>Die Datei prüfst du in PowerShell mit <code>Get-FileHash Astromind-Setup-1.0.3.exe</code>. Das Ergebnis muss lauten: <code style="overflow-wrap:anywhere">D5FBB5EA726A6E7407B249F917A048386B78C072D27C98106B87BC29B130625B</code></p>
+</section>
+<section>
+<h2 id="installieren">Installieren</h2>
+<ol>
+<li><strong>Installer öffnen</strong>Windows warnt vor einer unbekannten App, weil Astromind kein gekauftes Zertifikat hat. Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.</li>
+<li><strong>Rechte wählen</strong>Beim ersten Start fragt Astromind, wie viel die KIs dürfen. Mit „Nur Projektordner“ ändert Claude nur Dateien und führt keine Befehle aus, weil Claude auf Windows keine Sandbox hat.</li>
+<li><strong>KIs verbinden</strong>Öffne Einstellungen → Konten. Astromind richtet Claude, Codex und Gemini ein und öffnet die Anmeldung im Browser.</li>
+<li><strong>Projekt öffnen</strong>Wähle einen Ordner und schreib deinen ersten Auftrag.</li>
+</ol>
+</section>
+<section>
+<h2 id="luecken">Was noch fehlt</h2>
+<ul>
+<li>Automatische Updates: Neue Testversionen lädst du hier von Hand.</li>
+<li>PC steuern und Videos ansehen gibt es bisher nur auf dem Mac.</li>
+<li>Word-Dateien zeigt Astromind nicht selbst an. Sie öffnen sich in deinem Standardprogramm.</li>
+<li>Sicherungen vor einem Lauf legt Astromind nur für Projekte bis 150 MB an.</li>
+</ul>
+</section>
+    </main>
+  </div>
+
+  <footer class="wrap"><a class="brand" href="index.html"><svg aria-hidden="true"><use href="#orbit"/></svg>Astromind</a><nav aria-label="Fußzeile"><a href="docs.html">Dokumentation</a><a href="designs.html">Designs</a><a href="https://github.com/TJSTEA/astromind/releases">Alle Versionen</a></nav></footer>
+</body>
+</html>
