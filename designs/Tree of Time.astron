@@ -1,0 +1,20 @@
+{
+  "astron": 1,
+  "name": "Tree of Time",
+  "autor": "Astromind",
+  "form": "frei",
+  "farben": ["#ffe58a", "#35d6a0", "#7a6bff"],
+  "hintergrund": "#020a10",
+  "gestalt": {"neigung": 0.12, "nebel": 0.9, "leuchten": 1.45},
+  "aufbau": {"dauer": 40, "mit": "projekt", "voll": 800},
+  "bewegung": {"drehung": 0.07, "atmen": 0.006, "impulse": 0.7, "impulstempo": 0.5, "funkeln": 0.35},
+  "bauteile": [
+    {"art": "formel", "anzahl": 10500, "groesse": 0.95, "hell": 0.75, "ab": 0, "bis": 0.55, "farben": ["#fff0a8", "#8fe06a", "#12806f"], "werte": {"k": "floor(26*u)", "r": "0.02 + 1.35*v^1.25*(0.55 + 0.45*zufall(k, 3))", "a": "2*pi*k/26 + 0.9*r*rausch(k*3.1, r*2.2) + 0.25*rausch(k*7.7, r*7)", "d": "0.034*exp(0-r*1.7)*sqrt(w)", "b": "2*pi*zufall(i, 5)"}, "x": "r*cos(a) + d*cos(b)", "y": "0-0.72 + 0.34*exp(0-(r*8.5)) + 0.07*rausch(k*5.3, r*3.4) - 0.05*r + d*sin(b)", "z": "r*sin(a) + d*sin(b + 1)", "ton": "0.75*r + 0.25*w", "zeit": "0.85*r/1.37 + 0.15*w"},
+    {"art": "baum", "start": [0,-0.62,0], "hoehe": 0.44, "stamm": 0.15, "ebenen": 8, "teilung": 2.2, "winkel": 0.55, "kuerzer": 0.74, "kurve": 0.4, "zug": -0.02, "breite": 1.7, "saat": 21, "zeige": "holz", "anzahl": 22000, "groesse": 1.05, "hell": 0.85, "farben": ["#ffe27a", "#4fd08c", "#2b7fa8"], "ab": 0, "bis": 0.75},
+    {"art": "formel", "anzahl": 900, "groesse": 4.5, "hell": 0.14, "ab": 0.02, "bis": 0.5, "farben": ["#fff6c0", "#d8f06a", "#39d98a"], "werte": {"a": "2*pi*v", "r": "(0.085 + 0.09*(1 - u)^3 + 0.05*u^4)*sqrt(w)"}, "x": "r*cos(a)", "y": "0-0.66 + 0.62*u", "z": "r*sin(a)", "ton": "5*r + 0.3*u", "zeit": "0.6*u + 0.4*zufall(i, 4)"},
+    {"art": "baum", "start": [0,-0.62,0], "hoehe": 0.44, "stamm": 0.15, "ebenen": 8, "teilung": 2.2, "winkel": 0.55, "kuerzer": 0.74, "kurve": 0.4, "zug": -0.02, "breite": 1.7, "saat": 21, "zeige": "laub", "anzahl": 3200, "groesse": 6, "hell": 0.085, "bueschel": 0.13, "farben": ["#17a69a", "#2f6fe0", "#8a55f0"], "ab": 0.05, "bis": 0.95},
+    {"art": "baum", "start": [0,-0.62,0], "hoehe": 0.44, "stamm": 0.15, "ebenen": 8, "teilung": 2.2, "winkel": 0.55, "kuerzer": 0.74, "kurve": 0.4, "zug": -0.02, "breite": 1.7, "saat": 21, "zeige": "laub", "anzahl": 14000, "groesse": 1.05, "hell": 0.5, "bueschel": 0.095, "farben": ["#2fd6b4", "#3f8cff", "#a06bff"], "ab": 0.05, "bis": 1},
+    {"art": "baum", "start": [0,-0.62,0], "hoehe": 0.44, "stamm": 0.15, "ebenen": 8, "teilung": 2.2, "winkel": 0.55, "kuerzer": 0.74, "kurve": 0.4, "zug": -0.02, "breite": 1.7, "saat": 21, "zeige": "laub", "anzahl": 7500, "groesse": 1.5, "hell": 0.8, "bueschel": 0.03, "anteil": 0.3, "farben": ["#ff86cf", "#ff4fae", "#e04be0"], "ab": 0.2, "bis": 1},
+    {"art": "formel", "anzahl": 1300, "groesse": 1.5, "hell": 0.8, "ab": 0.35, "farben": ["#fff2b0", "#9dffb0", "#ff9ad8"], "werte": {"a": "2*pi*v", "r": "1.35*sqrt(u)"}, "x": "r*cos(a)", "y": "0-0.75 + 1.5*w", "z": "r*sin(a)", "ton": "zufall(i, 2)", "zeit": "zufall(i, 8)"}
+  ]
+}

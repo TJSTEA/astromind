@@ -2,9 +2,10 @@
 (() => {
   const $ = s => document.querySelector(s), stage = $('#stage'), canvas = $('#preview');
   // Das Standbild bleibt stehen, bis die lebende Fassung da ist
-  fetch('designs/Gehirn.astron').then(r => r.text()).then(t => {
-    const d = astron.parse(t), start = () => astronPreview(stage, d, { clear: true, zoom: 1.02, turn: 1.25, max: 30000 });
-    start(); stage.parentElement.classList.add('live');
+  fetch('designs/Tree%20of%20Time.astron').then(r => r.text()).then(t => {
+    const d = astron.parse(t), start = () => astronPreview(stage, d, { clear: true, zoom: 0.88 });
+    if (!start()) return; // ohne WebGL bleibt das Standbild
+    stage.parentElement.classList.add('live');
     $('#again').onclick = start;
   }).catch(() => {});
 
