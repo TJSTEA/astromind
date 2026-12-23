@@ -18,6 +18,15 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r => r.ok ? r
   }
 }).catch(() => {});
 
+// Windows-Besucher landen über den Hauptknopf auf der Windows-Seite
+const get = document.querySelector('#get');
+if (get && /Windows NT/.test(navigator.userAgent)) {
+  get.href = 'windows.html';
+  get.querySelector('use').setAttribute('href', '#windows');
+  get.querySelector('span').textContent = 'Download for Windows';
+  document.querySelector('[data-os]').textContent = 'Windows test version';
+}
+
 const menu = document.querySelector('nav');
 const toggle = document.querySelector('.toggle');
 function showMenu(open) {

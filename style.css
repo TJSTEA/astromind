@@ -132,7 +132,7 @@ nav [aria-current]::after {
 .hero-copy { width:var(--wrap); margin:0 auto }
 .version { width:max-content; font-size:13px; font-weight:500; color:#d5d9e8; gap:9px; padding:9px 15px; border-radius:30px }
 .version i { width:7px; height:7px; background:rgb(var(--light)); box-shadow:0 0 10px rgba(var(--light),.94); border-radius:50% }
-.version span { opacity:.65 }
+.version span:not([data-os]) { opacity:.65 }
 h1 {
   font-size:clamp(68px,min(7.25vw,12svh),110px);
   font-weight:600;
