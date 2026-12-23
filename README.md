@@ -2,7 +2,7 @@
 
 Claude, Codex and Gemini work together in your project folder. Astromind plans the steps, hands out the tasks and remembers what happened in the project.
 
-**[Website](https://tjstea.github.io/astromind/)** · **[Docs](https://tjstea.github.io/astromind/docs.html)** · **[Download the latest version](https://github.com/TJSTEA/astromind/releases/latest)** · **[Discord](https://discord.gg/gtqsaEbrtp)**
+**[Website](https://tjstea.github.io/astromind/)** · **[Docs](https://tjstea.github.io/astromind/docs.html)** · **[Download the latest version](https://github.com/TJSTEA/astromind/releases/latest)** · **[Discord](https://discord.gg/gtqsaEbrtp)** · **[Patreon](https://www.patreon.com/astromind)**
 
 You need a Mac with macOS 13 or later and an account with at least one of the three providers.
 
