@@ -59,6 +59,7 @@
       <a href="#befehle">Commands with /</a>
       <a href="#konten">Accounts and limits</a>
       <strong>Extend</strong>
+      <a href="#github">GitHub</a>
       <a href="#api">More AIs via API</a>
       <a href="#plugins">Plugins and skills</a>
       <a href="#mcp">MCP servers</a>
@@ -125,6 +126,18 @@
 </ul>
 </section>
 <section>
+<h2 id="github">GitHub</h2>
+<p>The <strong>GitHub</strong> button at the top opens everything about your project’s repo. You don’t need to install Git.</p>
+<ul>
+<li><strong>Push:</strong> see what changed, write a message if you like, upload.</li>
+<li><strong>Get latest:</strong> brings in what others have changed. Changes in different places are combined automatically.</li>
+<li><strong>Conflicts:</strong> if both sides changed the same lines, you decide file by file: keep yours, take the other version, let an AI combine them, or edit by hand. Nothing changes on your computer until you click “Finish merge”.</li>
+<li><strong>Branches and pull requests:</strong> switch, create and merge branches; open and merge pull requests, and solve their conflicts.</li>
+<li><strong>Not on GitHub yet?</strong> Astromind can create a repo for the project, private by default.</li>
+</ul>
+<p>Files that may contain keys or passwords, such as <code>.env</code>, are never committed along the way. Astromind asks you first.</p>
+</section>
+<section>
 <h2 id="api">More AIs via API key</h2>
 <p>DeepSeek, Mistral, Groq, OpenRouter, xAI, OpenAI, Anthropic and any provider with an OpenAI-compatible interface can join the team.</p>
 <ol>
@@ -133,8 +146,16 @@
 <li><p>Enter the key from the provider's website and save it. The list of its models appears.</p></li>
 <li><p>Pick a model and click “Save settings”. From now on, Astro includes this AI in its plans.</p></li>
 </ol>
-<p><strong>AIs on your own computer</strong> are free and need no key. Start <strong>Strata</strong>, <strong>Ollama</strong> or <strong>LM Studio</strong> with a model, click its name under “AIs on this computer”, pick the model and save. The model must support tools to edit files, and should have at least 32k context. Changed the port? Choose “Custom provider”, enter the address, for example <code>http://localhost:9000/v1</code>, and any word as the key. Other addresses must start with <code>https://</code>.</p>
-<p>API agents read, search and edit files in the project folder. They get no terminal, no internet and no hidden files such as <code>.env</code>. The provider bills by usage. Keys are stored encrypted on your Mac.</p>
+<p><strong>AIs on your own computer</strong> are free and need no key. In Settings → Agents, click <strong>Strata</strong>, <strong>Ollama</strong> or <strong>LM Studio</strong> under “AIs on this computer” and save. The model must support tools to edit files, and should have at least 32k context. Changed the port? Choose “Custom provider”, enter the address, for example <code>http://localhost:9000/v1</code>, and any word as the key. Other addresses must start with <code>https://</code>.</p>
+<ul>
+<li><strong>Model:</strong> “Automatic” uses the model that’s already loaded. You can also choose one, right in the chat bar too.</li>
+<li><strong>On and off:</strong> local AIs never start by themselves. Turn them on and off with the switch next to their name in the sidebar. If another one is already on, Astromind warns you and offers to switch. For Strata, enter the name of a saved preset in Settings → Agents.</li>
+<li><strong>One at a time:</strong> local AIs take turns so your computer isn’t overloaded. When your agents use different models in Ollama or LM Studio, Astromind unloads the previous one first. Models you loaded yourself stay; if two are loaded, the sidebar warns you and lets you unload one. The fastest setup is one model for all agents. You can turn this off.</li>
+<li><strong>Videos:</strong> local AIs can look at video files in the project. For the images, the model has to support pictures.</li>
+<li><strong>Raw text:</strong> a small button on each answer from a local AI shows everything the model received and wrote.</li>
+</ul>
+<p>Next to each answer you see the speed in tokens per second. For Claude, Codex and Gemini it appears once the answer is finished.</p>
+<p>API agents read, search and edit files in the project folder. They get no terminal, no internet (only video links from your task) and no hidden files such as <code>.env</code>. The provider bills by usage. Keys are stored encrypted on your Mac.</p>
 </section>
 <section>
 <h2 id="plugins">Plugins and skills</h2>
