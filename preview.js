@@ -62,7 +62,7 @@ window.astronPreview = (() => {
     const tilt = d.gestalt.neigung ?? (d.form === 'frei' ? 0.1 : 0.5), dur = Math.min(15, (d.aufbau?.dauer ?? 3) / 2.5), m = d.bewegung || {}, back = clear ? [0, 0, 0, 0] : [...rgb(d.hintergrund), 1];
     let raf = 0, last = 0, time = 0, seen = false;
     function fit() {
-      const k = Math.min(2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * k), h = Math.round(canvas.clientHeight * k);
+      const k = Math.min(document.documentElement.classList.contains('leicht') ? 1 : 2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * k), h = Math.round(canvas.clientHeight * k);
       if (w && h && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; }
     }
     function draw() {

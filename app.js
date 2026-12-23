@@ -68,3 +68,27 @@ document.addEventListener('pointermove', e => {
   if (!glow) requestAnimationFrame(() => { const [g, x, y] = glow, box = g.getBoundingClientRect(); glow = null; g.style.setProperty('--x', `${x - box.left}px`); g.style.setProperty('--y', `${y - box.top}px`); });
   glow = [glass, e.clientX, e.clientY];
 }, { passive: true });
+
+// Kommt der Rechner nicht mit, wird die Seite sparsamer: erst ohne Milchglas und mit fertig gemaltem Himmel (.leicht),
+// hilft das nicht, steht der Himmel still (.steht). Gemessen wird kurz nach dem Laden und beim Scrollen, gemerkt bis der Tab zugeht.
+{
+  const root = document.documentElement, steps = ['leicht', 'steht'];
+  let level = 0, watching = false;
+  const store = v => { try { if (v === undefined) return Number(sessionStorage.getItem('sparsam')) || 0; sessionStorage.setItem('sparsam', v); } catch { return 0; } };
+  const slower = () => { root.classList.add(steps[level]); level++; store(level); document.dispatchEvent(new Event('leicht')); };
+  function watch() {
+    if (watching || level >= steps.length || document.hidden) return;
+    watching = true;
+    let n = 0, sum = 0, before = 0;
+    requestAnimationFrame(function look(now) {
+      const gap = now - before; before = now;
+      if (n++ && gap < 400) sum += gap; else { n = 1; sum = 0; } // lange Pause: Tab war weg, neu anfangen
+      if (n <= 40 && !document.hidden) return requestAnimationFrame(look);
+      watching = false;
+      if (n > 40 && sum / 40 > 22) { slower(); setTimeout(watch, 600); } // unter 45 Bildern pro Sekunde
+    });
+  }
+  for (let i = store(); i > 0 && level < steps.length; i--) slower();
+  addEventListener('load', () => setTimeout(watch, 700));
+  addEventListener('scroll', watch, { passive: true });
+}

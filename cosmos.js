@@ -44,7 +44,7 @@
     svg.append(filter);
   }
 
-  let width, height, radius, cx, cy, background;
+  let width, height, radius, cx, cy, background, lean = false; // lean: langsamer Rechner (siehe app.js), Loch steht fest im Hintergrundbild
   let theme = 'eis', galaxy = false, playing = !reduced.matches, visible = true;
   let time = 0, last = 0, frame = 0, pointerX = 0, pointerY = 0, dx = 0, dy = 0;
   let seed = 126;
@@ -62,7 +62,8 @@
   }));
 
   function resize() {
-    const dpr = Math.min(2, devicePixelRatio || 1);
+    lean = root.classList.contains('leicht') && 'filter' in ctx;
+    const dpr = Math.min(lean ? 1 : 2, devicePixelRatio || 1);
     width = panel.clientWidth;
     height = panel.clientHeight;
     canvas.width = width*dpr;
@@ -82,7 +83,32 @@
       bg.globalAlpha = .1 + .55*s.size;
       bg.fillRect(width*s.x,height*s.y,.6+s.size,.6+s.size);
     }
+    if (lean) paintObject(bg);
+    object.style.visibility = lean ? 'hidden' : '';
     draw();
+  }
+
+  // Bild samt weichem Rand, Farbe und Drehung unter die Sterne malen: gedrehte Ebenen bei jedem Bild neu zu mischen ist ohne schnelle Grafik zu teuer
+  function paintObject(bg) {
+    const img = object.children[galaxy ? 1 : 0], w = object.offsetWidth, h = object.offsetHeight;
+    if (!img.complete) { img.addEventListener('load', resize, { once:true }); return; }
+    const soft = document.createElement('canvas'); soft.width = w; soft.height = h;
+    const g = soft.getContext('2d');
+    if (theme !== 'eis') g.filter = 'url(#'+theme+')';
+    g.drawImage(img,0,0,w,h);
+    g.filter = 'none';
+    g.globalCompositeOperation = 'destination-in';
+    g.scale(w/2,h/2);
+    const edge = g.createRadialGradient(1,1,0,1,1,1);
+    edge.addColorStop(galaxy ? .55 : .46,'#000'); edge.addColorStop(1,'transparent');
+    g.fillStyle = edge; g.fillRect(0,0,2,2);
+    bg.save();
+    bg.globalAlpha = 1;
+    bg.translate(cx,cy); bg.rotate(-16*Math.PI/180);
+    if (!galaxy) { bg.beginPath(); bg.arc(0,0,radius*1.01,0,tau); bg.save(); bg.clip(); bg.clearRect(-2*radius,-2*radius,4*radius,4*radius); bg.restore(); }
+    bg.globalCompositeOperation = 'destination-over';
+    bg.drawImage(soft,-w/2,-h/2);
+    bg.restore();
   }
 
   // Leuchtender Stern einmal vorgezeichnet: Schatten bei jedem Bild neu zu rechnen war der teuerste Teil
@@ -98,12 +124,14 @@
     return glow;
   }
   function draw() {
-    const angle = -.28 + dy*.046;
-    const scale = 1 + .065 * Math.min(scrollY/height, 1) * Number(playing);
-    const x = cx + dx*13, y = cy + dy*10;
-    object.style.translate = (dx*13)+'px '+(dy*10)+'px';
-    object.style.rotate = (angle+.28)+'rad';
-    object.style.scale = scale;
+    const angle = -.28 + (lean ? 0 : dy*.046);
+    const scale = lean ? 1 : 1 + .065 * Math.min(scrollY/height, 1) * Number(playing);
+    const x = cx + (lean ? 0 : dx*13), y = cy + (lean ? 0 : dy*10);
+    if (!lean) {
+      object.style.translate = (dx*13)+'px '+(dy*10)+'px';
+      object.style.rotate = (angle+.28)+'rad';
+      object.style.scale = scale;
+    }
     ctx.clearRect(0,0,width,height);
     ctx.drawImage(background,0,0,width,height);
     ctx.save();
@@ -112,6 +140,7 @@
     for (let i=4300; i<4300+Math.min(300,width*.19); i++) {
       const s = stars[i];
       const px = s.x*width + dx*5, py = s.y*height + dy*3;
+      if (lean && !galaxy && Math.hypot(px-cx,py-cy)<radius*1.01) continue; // kein Stern vor dem Loch
       ctx.globalAlpha = .62+.34*Math.sin(time*(.5+s.size)+s.phase);
       const d = 6 + s.size*7;
       ctx.drawImage(spark,px-d/2,py-d/2,d,d);
@@ -128,7 +157,7 @@
     ctx.rotate(angle);
     const r = radius*scale;
     // Keep the shadow free of background stars.
-    if (!galaxy) {
+    if (!galaxy && !lean) {
       ctx.save();
       ctx.beginPath();
       ctx.arc(0,0,r*1.01,0,tau);
@@ -178,13 +207,13 @@
       for (const item of swatches) item.setAttribute('aria-pressed',String(item===button));
       root.style.setProperty('--light',theme === 'eis' ? '148,174,255' : rgb(themes[theme][1]).join(','));
       for (const img of object.children) img.style.filter = theme === 'eis' ? 'none' : 'url(#'+theme+')';
-      draw();
+      if (lean) resize(); else draw();
     });
   }
   select.addEventListener('change', () => {
     panel.dataset.form = select.value;
     galaxy = select.value === 'galaxy';
-    draw();
+    if (lean) resize(); else draw();
   });
   document.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
@@ -203,6 +232,7 @@
     visible = entry.isIntersecting;
     updateMotion();
   }).observe(panel);
+  document.addEventListener('leicht', () => { if (root.classList.contains('steht')) { playing = false; updateMotion(); } resize(); });
   new ResizeObserver(resize).observe(panel);
   resize();
   updateMotion();

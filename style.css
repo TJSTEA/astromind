@@ -489,3 +489,9 @@ footer.wrap, footer nav { flex-wrap:wrap; row-gap:12px }
   .doc .facts div { grid-template-columns:1fr } .doc section { margin-top:52px; padding-top:52px }
 }
 @media (max-width:600px) { .shelf { gap:12px } .shelf p { display:none } .shelf a { padding-bottom:16px } .shelf .row { font-size:16px; margin:12px 8px 0 } .shelf small { margin:0 8px } .doc th, .doc td { padding:11px 14px } .doc td code { white-space:normal } .doc td:first-child { min-width:120px } .code canvas { height:240px } .code canvas~button { top:252px } }
+
+/* Langsame Rechner (setzt app.js): dichte Fläche statt Milchglas, keine Mischung mit dem Hintergrund */
+.leicht :is(header.glass,.dock,dialog.glass), .leicht dialog::backdrop { -webkit-backdrop-filter:none; backdrop-filter:none }
+.leicht :is(header.glass,.dock) { background-color:rgba(16,17,26,.94) }
+.leicht .map { mix-blend-mode:normal }
+.leicht .stage.live { mix-blend-mode:normal; mask-image:none }
