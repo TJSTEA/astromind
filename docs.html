@@ -97,6 +97,7 @@
 <div><dt>Talk to someone directly</dt><dd>Write <code>@Claude</code>, <code>@Codex</code> or the name of your own agent. The AIs pass work on the same way.</dd></div>
 <div><dt>Add files</dt><dd>Type <code>@</code> and a file name, use the plus, or paste an image from the clipboard.</dd></div>
 <div><dt>Review</dt><dd>A second AI can review every result before work continues. If it finds mistakes, the first one fixes them.</dd></div>
+<div><dt>Adding something while the AIs work</dt><dd>Just send it. The current work goes on and your message comes right after it. “Stop and do it now” starts it immediately. After a stop, “Continue” picks up the open steps.</dd></div>
 <div><dt>When something fails</dt><dd>If the connection drops, Astromind tries again. If a limit is reached, the next account or another teammate carries on.</dd></div>
 <div><dt>Agents</dt><dd>Below the team you see how many helpers the AIs are using. Click to see name, state, duration and tokens, as far as the tool reports them. You can stop running AIs there one by one.</dd></div>
 </dl>
@@ -121,7 +122,8 @@
 <h2 id="konten">Accounts and limits</h2>
 <p>Claude runs through Claude Code, ChatGPT through Codex and Gemini through Antigravity. Astromind uses the sign-in of these tools and never sees your password.</p>
 <ul>
-<li>You can add several accounts per provider. When one hits its limit, the next one carries on.</li>
+<li>You can add several accounts per provider. When one hits its limit, the next one carries on. Before you add one, sign out of the provider in your browser, otherwise the same account is used again. To always use a certain account, choose it under Settings → Agents → Account.</li>
+<li>Claude needs a paid plan (Pro or higher). The free Claude plan doesn't include Claude Code.</li>
 <li>The rings in the chat bar show the 5-hour limit. Click them to see all limits.</li>
 <li>With GitHub you can clone and push projects and sync your settings through a secret Gist. It never contains API keys.</li>
 </ul>
@@ -374,7 +376,7 @@
 </section>
 <section>
 <h2 id="hilfe">Troubleshooting</h2>
-<details><summary>An AI doesn't answer</summary><p>Check the status under Settings → Accounts and sign in again if needed. <code>/usage</code> shows whether a limit is reached.</p></details>
+<details><summary>An AI doesn't answer</summary><p>If nothing new comes for a few minutes, Astromind says so and offers “Restart” and “Stop this step”. Check the status under Settings → Accounts and sign in again if needed. <code>/usage</code> shows whether a limit is reached.</p></details>
 <details><summary>An MCP server doesn't show up</summary><p>Open the MCP menu and click “Check again”. Project servers need your approval once.</p></details>
 <details><summary>“Mac control” finds no buttons</summary><p>Some apps, especially games, don't expose their interface as text. That leaves only shortcuts and menus. Also check that Astromind is enabled under Accessibility.</p></details>
 <details><summary>I want to go back to an earlier state</summary><p>Type <code>/backups</code>. It holds copies of your project from before the latest runs.</p></details>
